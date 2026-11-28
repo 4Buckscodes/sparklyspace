@@ -511,6 +511,99 @@ export const guides: Guide[] = [
       "get-your-tenancy-deposit-back",
     ],
   },
+  {
+    slug: "what-affects-the-price-of-a-home-clean",
+    title: "What Affects the Price of a Home Clean?",
+    shortTitle: "What Affects the Price of a Home Clean",
+    metaDescription:
+      "What affects the price of a home clean? Size, condition, type of clean, extras and access, plus how to compare cleaning quotes fairly.",
+    excerpt:
+      "What changes the price of a clean, why a quote beats a fixed price, and how to compare quotes fairly.",
+    readMinutes: 4,
+    updated: "2026-11-28",
+    intro:
+      "Cleaning prices vary because no two homes are the same. This guide explains what changes the price and how to compare quotes fairly. It does not list prices: at Sparkly Space every job is quoted individually, so the figure fits your home.",
+    sections: [
+      {
+        heading: "What changes the price",
+        bullets: [
+          "The type of clean: a regular clean, a deep clean, an end of tenancy clean and a holiday let turnover each involve a different amount of work",
+          "The size of the property: the number of bedrooms and bathrooms, and the overall floor area",
+          "The condition: more limescale, grease and built-up dust means more time. A first clean, or one that is long overdue, usually takes longer than a clean that follows a regular routine",
+          "Extras: inside the oven, inside the fridge, interior windows, a carpet deep clean and a balcony or patio sweep are added to the visit",
+          "Access: how the team gets in, and whether there is parking nearby",
+          "Your priorities: specific tasks you want done, and pets in the home, so the team can plan for them",
+        ],
+      },
+      {
+        heading: "Why a quote beats a fixed price",
+        paragraphs: [
+          "Two homes with the same number of bedrooms can need very different amounts of work. A fixed online price either overcharges the home that is already in good order or leaves the one that needs more with a surprise later. Quoting each job avoids both. Photos, a short video or a quick walkthrough help the cleaner see the size and condition before agreeing the price.",
+        ],
+      },
+      {
+        heading: "How to compare quotes fairly",
+        paragraphs: [
+          "A lower number is not always a better deal. Make sure you are comparing like with like.",
+        ],
+        bullets: [
+          "Ask exactly what is included, ideally as a written checklist",
+          "Check whether the price is per hour or fixed for the visit, and whether there is a minimum visit length",
+          "Ask whether products and equipment are included, and whether eco-friendly options are available",
+          "Find out whether extras such as the oven are included or charged separately",
+          "Ask whether the cleaners are insured and what happens if something is missed",
+          "Get the quote in writing before the clean",
+        ],
+      },
+      {
+        heading: "How to get an accurate quote quickly",
+        bullets: [
+          "The type of property and the number of bedrooms and bathrooms",
+          "The type of clean you want, and how often if it is a regular clean",
+          "Any extras you would like",
+          "Access details, such as key arrangements and parking",
+          "A few photos of the kitchen, bathrooms and any problem areas",
+          "Your preferred dates, and your agent’s checklist if it is an end of tenancy clean",
+        ],
+      },
+      {
+        heading: "Getting a quote from Sparkly Space",
+        paragraphs: [
+          "Request a quote online and tell us about your home. We may ask for photos, a short video or a walkthrough before confirming the final price. Quotes are free and carry no obligation, and we cover Bournemouth, Poole and Christchurch.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Why don’t you list fixed prices?",
+        a: "Every property and cleaning requirement is different. We quote based on the type of cleaning, the size and condition of the property, the level of work involved, access arrangements and any extras, so the price is accurate and there are no surprises.",
+      },
+      {
+        q: "Is a deep clean more expensive than a regular clean?",
+        a: "A deep clean covers more and takes longer, so it is usually priced higher than a single regular visit. We quote each home individually.",
+      },
+      {
+        q: "Are extras like the oven charged separately?",
+        a: "Extras such as inside the oven, inside the fridge, interior windows and a carpet deep clean are added to the visit. Tell us which you want when you request a quote.",
+      },
+      {
+        q: "Does sending photos help?",
+        a: "Yes. Photos or a short video let us see the size and condition of the job, so the quote is accurate.",
+      },
+      {
+        q: "Are quotes free?",
+        a: "Yes. Quotes are free and there is no obligation.",
+      },
+    ],
+    serviceSlug: "residential-cleaning",
+    serviceLabel: "Residential Cleaning",
+    alsoServiceSlugs: ["deep-cleaning"],
+    relatedSlugs: [
+      "deep-cleaning-vs-regular-cleaning",
+      "end-of-tenancy-cleaning-checklist",
+      "airbnb-turnover-cleaning-checklist",
+    ],
+  },
 ];
 
 export function getGuide(slug: string): Guide | undefined {
