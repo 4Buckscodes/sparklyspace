@@ -695,6 +695,113 @@ export const guides: Guide[] = [
       "end-of-tenancy-carpet-cleaning",
     ],
   },
+  {
+    slug: "holiday-let-cleaning-diy-or-hire",
+    title: "Holiday Let Cleaning: Should You Do It Yourself or Hire a Cleaner?",
+    shortTitle: "Holiday Let Cleaning: DIY or Hire",
+    metaDescription:
+      "Should you clean your holiday let yourself or hire a cleaner? The factors that matter, a simple way to decide, and what to ask before you hire.",
+    excerpt:
+      "When doing turnovers yourself works, when hiring makes sense, and what to ask before you hire a cleaner.",
+    readMinutes: 4,
+    updated: "2026-11-28",
+    intro:
+      "Every holiday let host faces the same question: clean between guests yourself, or hire someone? There is no single right answer. It depends on where you live, how many properties you have and how tight your changeovers are. This guide sets out the factors so you can decide.",
+    sections: [
+      {
+        heading: "What a turnover involves",
+        paragraphs: [
+          "A good turnover is more than a quick tidy. Our Airbnb turnover checklist covers it in detail, and the main parts are:",
+        ],
+        bullets: [
+          "Cleaning the kitchen, bathrooms, bedrooms, living areas and floors",
+          "Stripping and remaking beds, and replacing towels",
+          "Restocking essentials such as tea, coffee, handwash and toilet rolls",
+          "Checking for damage and left-behind items",
+          "Handing over keys or resetting the key safe",
+          "The time around the clean itself: laundry, buying supplies and travelling to the property",
+        ],
+      },
+      {
+        heading: "When doing it yourself works",
+        bullets: [
+          "You live close to the property, so the travel time is small",
+          "You have one property, or a few, and changeovers are not squeezed",
+          "Your guests often stay for several nights, so there is a gap between bookings",
+          "You want full control over the standard and enjoy doing it",
+        ],
+      },
+      {
+        heading: "When hiring makes sense",
+        bullets: [
+          "You live far from the property, or are away often",
+          "Check-out and check-in fall on the same day, so the clean has to be quick and reliable",
+          "You have several properties, or a busy summer season",
+          "You want a consistent standard every time, and cover if you are unwell or on holiday",
+          "You want damage and left-behind items reported with photos",
+        ],
+      },
+      {
+        heading: "The hidden costs of doing it yourself",
+        paragraphs: [
+          "Doing it yourself saves the cleaner’s fee, but it is not free. Count the travel time, the laundry, the supplies and being on call at every changeover. A rushed turnover can also cost you in guest reviews, which often mention cleanliness.",
+        ],
+      },
+      {
+        heading: "What to ask before you hire",
+        bullets: [
+          "What is included, ideally as a written checklist",
+          "Whether linen and towels are handled, and whether laundry is included or extra",
+          "How keys and key safes are handled",
+          "Whether damage and left-behind items are reported, and how",
+          "Whether they can cover same-day changeovers and peak weekends",
+          "What happens if the cleaner cannot make it",
+          "Whether they are insured, and how pricing works, whether per visit or by the hour",
+        ],
+      },
+      {
+        heading: "A middle option",
+        paragraphs: [
+          "Many hosts split the work. They do routine turnovers themselves in quiet periods and hire a cleaner for busy weeks, or for a deep clean once or twice a year, such as before the season starts. Our guide to how often to deep clean a house gives typical timings.",
+        ],
+      },
+      {
+        heading: "Holiday let cleaning with Sparkly Space",
+        paragraphs: [
+          "Our turnover clean covers surfaces and touchpoints, fresh linen and towels, the kitchen and bathrooms, restocking essentials, bins, floors, and a damage check with photos of anything left behind. Key exchange coordination and offsite linen laundry can be added. We cover Bournemouth, Poole and Christchurch. Tell us your check-out and check-in times when you request a quote, which is free.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Can I clean my holiday let myself?",
+        a: "Yes, and many hosts do, especially when they live nearby and changeovers are not tight. It gets harder with same-day changeovers, long distances or several properties.",
+      },
+      {
+        q: "Do cleaners handle the linen and towels?",
+        a: "With our turnover clean, fresh linen and towels and dressing the beds are part of the visit. Offsite laundry of sheets and towels can be added.",
+      },
+      {
+        q: "What happens if there is damage?",
+        a: "We check the property during each turnover and report damage and left-behind items with photos, so you can deal with it before the next guest arrives.",
+      },
+      {
+        q: "How do I get a quote for a holiday let?",
+        a: "Request a quote online and tell us the size of the property, your check-out and check-in times, and your linen and key arrangements. Quotes are free.",
+      },
+      {
+        q: "How often should a holiday let get a deep clean?",
+        a: "A turnover covers the guest-facing basics. A deep clean once or twice a year, such as before the season starts, keeps limescale and grease under control.",
+      },
+    ],
+    serviceSlug: "airbnb-cleaning",
+    serviceLabel: "Airbnb & Holiday Let Cleaning",
+    relatedSlugs: [
+      "airbnb-turnover-cleaning-checklist",
+      "how-often-to-deep-clean-a-house",
+      "what-affects-the-price-of-a-home-clean",
+    ],
+  },
 ];
 
 export function getGuide(slug: string): Guide | undefined {
