@@ -109,6 +109,18 @@ export const analytics = {
   },
 
   /**
+   * Primary Google Ads conversion: a quote/booking request was submitted.
+   * Uses GA4's recommended `generate_lead` event name. No PII is sent.
+   */
+  trackLead: (serviceId: string, method: "whatsapp" | "email") => {
+    analytics.track("generate_lead", {
+      category: "booking_funnel",
+      service_id: serviceId,
+      method,
+    });
+  },
+
+  /**
    * Track clicks on contact actions
    */
   trackContactClick: (channel: "phone" | "whatsapp" | "email" | "instagram" | "tiktok" | "facebook") => {

@@ -18,7 +18,7 @@ export default function GoogleAnalytics() {
         {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 window.gtag=gtag;
 var c='denied';try{if(localStorage.getItem('ss_cookie_consent')==='granted')c='granted';}catch(e){}
-gtag('consent','default',{analytics_storage:c,ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});`}
+gtag('consent','default',{analytics_storage:c,ad_storage:c,ad_user_data:c,ad_personalization:'denied'});`}
       </Script>
 
       {GTM_ID ? (

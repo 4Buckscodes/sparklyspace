@@ -233,6 +233,7 @@ export default function BookingWizard() {
   // 6. Handle Handoff
   const handleWhatsAppHandoff = async (data: BookingFormData) => {
     analytics.trackWhatsAppHandoff(data.serviceId, pricing.total, pricing.isQuoteOnly);
+    analytics.trackLead(data.serviceId, "whatsapp");
     
     // Save booking first to guarantee database storage
     await saveBookingToApi(data);
@@ -250,6 +251,7 @@ export default function BookingWizard() {
 
   const handleEmailHandoff = async (data: BookingFormData) => {
     analytics.trackContactClick("email");
+    analytics.trackLead(data.serviceId, "email");
     
     await saveBookingToApi(data);
     

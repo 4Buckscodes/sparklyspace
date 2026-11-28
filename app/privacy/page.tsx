@@ -67,7 +67,7 @@ export default function PrivacyPage() {
             We use privacy-conscious analytics tools to measure website usage (e.g., tracking form progress and conversion rates). These tools do NOT capture sensitive customer details, names, addresses, or emails.
           </p>
           <p className="mt-3">
-            Where we use Google Analytics, it only sets analytics cookies if you click Accept on our cookie banner. If you reject, or do not choose, it does not set analytics cookies. You can change your choice at any time using &quot;Cookie settings&quot; in the website footer.
+            Where we use Google Analytics, it, and Google Ads conversion measurement, only set cookies if you click Accept on our cookie banner. If you reject, or do not choose, they do not set analytics or advertising cookies. You can change your choice at any time using &quot;Cookie settings&quot; in the website footer.
           </p>
 
           <h2 className="text-lg font-bold text-slate-800 mt-8 mb-3">6. Your Rights</h2>
