@@ -52,7 +52,9 @@ export default async function GuidePage({ params }: PageProps) {
     ]),
   ];
 
-  const others = guides.filter((g) => g.slug !== guide.slug).slice(0, 3);
+  const others = guide.relatedSlugs
+    ? guide.relatedSlugs.map((slug) => getGuide(slug)).filter((g): g is NonNullable<typeof g> => Boolean(g))
+    : guides.filter((g) => g.slug !== guide.slug).slice(0, 3);
   const updated = new Date(guide.updated).toLocaleDateString("en-GB", {
     day: "numeric",
     month: "long",

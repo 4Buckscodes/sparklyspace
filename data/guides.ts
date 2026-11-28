@@ -27,6 +27,8 @@ export interface Guide {
   serviceLabel: string;
   /** Other service pages that should also link to this guide. */
   alsoServiceSlugs?: string[];
+  /** Guides to link at the end of this one. Defaults to the first three other guides. */
+  relatedSlugs?: string[];
 }
 
 export const guides: Guide[] = [
@@ -409,6 +411,105 @@ export const guides: Guide[] = [
     serviceSlug: "end-of-tenancy-cleaning",
     serviceLabel: "End of Tenancy Cleaning",
     alsoServiceSlugs: ["custom-cleaning"],
+    relatedSlugs: [
+      "get-your-tenancy-deposit-back",
+      "what-letting-agents-check-at-checkout",
+      "end-of-tenancy-cleaning-checklist",
+    ],
+  },
+  {
+    slug: "what-letting-agents-check-at-checkout",
+    title: "What Do Letting Agents Check at a Checkout Inspection?",
+    shortTitle: "What Agents Check at a Checkout Inspection",
+    metaDescription:
+      "What do letting agents check at a checkout inspection? Cleanliness, damage, keys and meter readings, and how to prepare so you protect your deposit.",
+    excerpt:
+      "What agents compare against the check-in inventory, the areas that often cost deposits, and a checklist to prepare.",
+    readMinutes: 4,
+    updated: "2026-11-28",
+    intro:
+      "At the end of a tenancy, an agent, landlord or independent inventory clerk usually walks through the property and compares it with the check-in inventory. Knowing what they look for makes it much easier to prepare. This guide is general information for tenancies in England, not legal advice.",
+    sections: [
+      {
+        heading: "How the inspection works",
+        paragraphs: [
+          "The check-out is measured against the check-in report, to spot anything that has changed, been damaged or gone missing. A written check-out report, often with photos, records what they found. A formal inventory check is not a legal requirement, but it is common, and it is the evidence a landlord normally relies on if they want to make a deduction from the deposit.",
+          "Many check-outs happen on the last day of the tenancy, and some are carried out after you have left. If you are not there, you will not be able to raise anything until you receive the report. Some agents also offer a visit a few weeks before the end, which gives you time to fix problems. Ask whether yours does.",
+        ],
+      },
+      {
+        heading: "What they usually check",
+        bullets: [
+          "Cleanliness, room by room: kitchen, bathrooms, floors, windows and surfaces",
+          "The oven, hob and extractor, where baked-on grease is a frequent cause of cleaning charges",
+          "Damage beyond ordinary wear, such as marks, holes, stains and broken fittings",
+          "Carpets and flooring, compared with how they were at the start. Our guide to carpets at the end of a tenancy explains wear and tear",
+          "Anything missing or moved, checked against the inventory",
+          "Gardens, patios and other outside areas, if they came with the property",
+          "Items left behind, including rubbish and bins",
+          "Keys, counted against the number you were given",
+          "Gas, electricity and water meter readings, usually with photos",
+        ],
+      },
+      {
+        heading: "Before the inspection: your checklist",
+        bullets: [
+          "Read the tenancy agreement and the check-in inventory, and note anything that was already marked at the start",
+          "Clean to the standard the inventory describes. Our end of tenancy checklist covers every room",
+          "Photograph or film every room once cleaning is done, with dates, including inside the oven and cupboards",
+          "Take meter readings on the day you leave, with photos, and keep a copy",
+          "Count your keys and arrange to hand them back as the agent asks",
+          "Ask whether there is a pre-check-out visit, and attend the inspection if you can",
+        ],
+      },
+      {
+        heading: "At the inspection",
+        paragraphs: [
+          "Walk around with them and ask what they are noting. If you disagree with something, say so on the day and follow up in writing, with your photos. Anything recorded in the check-in inventory is the baseline and should not be charged to you at the end.",
+        ],
+      },
+      {
+        heading: "After the inspection",
+        paragraphs: [
+          "You should receive a copy of the check-out report. If the landlord proposes a deduction, ask for the reasons and the evidence in writing. If you disagree, use the free dispute service of the deposit scheme that holds your money. Our guide to getting your tenancy deposit back explains the basics.",
+        ],
+      },
+      {
+        heading: "Getting the property ready with Sparkly Space",
+        paragraphs: [
+          "We can clean to your agent’s checklist or check-out report across Bournemouth, Poole and Christchurch. Send it with your quote request and we will quote to it.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Do I have to be there for the checkout inspection?",
+        a: "Not always, but it is worth attending if you can. If you are not there, you cannot raise anything until you receive the report.",
+      },
+      {
+        q: "What is a check-out report?",
+        a: "A written record, usually with photos, of the property’s condition on the day you leave, compared with the check-in inventory.",
+      },
+      {
+        q: "Can I be charged for things that were already there when I moved in?",
+        a: "Anything recorded in the check-in inventory is the baseline and should not be charged to you at the end.",
+      },
+      {
+        q: "Should I take meter readings?",
+        a: "Yes. Take gas, electricity and water readings on the day you leave, with photos, and give them to your suppliers.",
+      },
+      {
+        q: "Should I clean before or after the inspection?",
+        a: "Before. The property should be clean on the day it is checked.",
+      },
+    ],
+    serviceSlug: "end-of-tenancy-cleaning",
+    serviceLabel: "End of Tenancy Cleaning",
+    relatedSlugs: [
+      "end-of-tenancy-cleaning-checklist",
+      "end-of-tenancy-carpet-cleaning",
+      "get-your-tenancy-deposit-back",
+    ],
   },
 ];
 
