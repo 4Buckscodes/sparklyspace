@@ -8,7 +8,7 @@ import { breadcrumbJsonLd } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Cleaning Guides & Checklists",
   description:
-    "Free cleaning checklists and guides from Sparkly Space: end of tenancy, deposit tips, deep cleaning and Airbnb turnovers in Bournemouth, Poole and Christchurch.",
+    "Free cleaning checklists and guides: end of tenancy, deposit tips, deep cleaning and Airbnb turnovers in Bournemouth, Poole and Christchurch.",
   alternates: { canonical: "/guides" },
 };
 

@@ -7,9 +7,9 @@ import { services } from "@/data/services";
 import { locations } from "@/data/locations";
 
 export const metadata: Metadata = {
-  title: "Cleaning for Landlords & Letting Agents in Bournemouth, Poole & Christchurch",
+  title: { absolute: "Cleaning for Landlords & Letting Agents | Sparkly Space" },
   description:
-    "End of tenancy, holiday let turnover and office cleaning for landlords, letting agents and property managers across Bournemouth, Poole and Christchurch. Request a quote.",
+    "End of tenancy, holiday let and office cleaning for landlords, letting agents and property managers in Bournemouth, Poole and Christchurch.",
   alternates: { canonical: "/landlords" },
   openGraph: {
     title: "Cleaning for Landlords & Letting Agents | Sparkly Space",
