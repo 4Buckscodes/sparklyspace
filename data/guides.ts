@@ -604,6 +604,97 @@ export const guides: Guide[] = [
       "airbnb-turnover-cleaning-checklist",
     ],
   },
+  {
+    slug: "how-often-to-deep-clean-a-house",
+    title: "How Often Should You Deep Clean a House?",
+    shortTitle: "How Often to Deep Clean a House",
+    metaDescription:
+      "How often should you deep clean a house? Typical timings for the whole home, oven, fridge, mattress and carpets, and the signs it is time to book one.",
+    excerpt:
+      "How often a whole-home deep clean is worth it, typical timings for the oven, fridge, mattress and carpets, and the signs it is time.",
+    readMinutes: 4,
+    updated: "2026-11-28",
+    intro:
+      "There is no single rule for how often a home needs a deep clean. It depends on who lives there, how the home is used and how well it is kept between cleans. This guide gives typical timings and the signs to look for. Sources differ on exact intervals, so treat the figures as a guide and follow manufacturer instructions for appliances, mattresses and carpets.",
+    sections: [
+      {
+        heading: "The short answer",
+        paragraphs: [
+          "For most homes, a full deep clean once or twice a year is enough, with regular cleaning in between. Households with pets, young children, allergies or heavy daily use may want one more often, and it is also worth doing after building work, illness, a long busy spell, or when you move in or out.",
+        ],
+      },
+      {
+        heading: "Typical timings for the harder jobs",
+        bullets: [
+          "Oven: wipe the door and spills often, and deep clean every three to six months, or sooner if grease builds up",
+          "Fridge and freezer: deep clean every three to six months, and wipe spills as they happen",
+          "Mattress: vacuum every few weeks, and rotate and deep clean every three to six months, following the manufacturer’s care advice",
+          "Carpets: vacuum weekly, and more often in busy areas. A deep clean such as hot water extraction is typically every six to eighteen months, depending on traffic and pets",
+          "Bathrooms: limescale and grout need a proper deep clean when they build up, which happens faster in hard water areas",
+          "Skirting boards, door frames, switches, blinds and vents: a few times a year",
+        ],
+      },
+      {
+        heading: "Signs it is time for a deep clean",
+        bullets: [
+          "Limescale or grease that normal cleaning no longer shifts",
+          "Dust building up on blinds, vents, skirting boards and door frames",
+          "A stale or musty smell that returns after you clean",
+          "Marks and build-up around taps, switches and door handles",
+          "You have just moved in, or you are about to move out",
+          "You are starting with a new cleaner or cleaning service",
+        ],
+      },
+      {
+        heading: "Spreading the work through the year",
+        paragraphs: [
+          "If a full deep clean feels like too much at once, work through the home by season. Do the kitchen appliances and bathrooms in one season, bedrooms and mattresses in the next, then windows, blinds and carpets. A professional deep clean once or twice a year can then handle the heavy jobs while you keep up the rest.",
+        ],
+      },
+      {
+        heading: "Deep clean once, then keep it up",
+        paragraphs: [
+          "A deep clean resets the home. Regular weekly or fortnightly cleaning then keeps it that way, so the next deep clean is lighter work. Our guide to deep cleaning versus regular cleaning explains how the two fit together.",
+        ],
+      },
+      {
+        heading: "Deep cleaning with Sparkly Space",
+        paragraphs: [
+          "Our deep clean is a thorough top-to-bottom clean covering limescale, skirting boards, door frames, switches, blinds, vents and the edges of every room. Inside the oven, inside the fridge, interior windows and a carpet deep clean can be added. We cover Bournemouth, Poole and Christchurch, and quotes are free.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "How often should I deep clean my house?",
+        a: "Once or twice a year suits most homes, with regular cleaning in between. Homes with pets, young children or allergies may want one more often.",
+      },
+      {
+        q: "How often should I deep clean the oven?",
+        a: "Wipe the door and spills regularly, and deep clean every three to six months, or sooner if grease builds up. Check your oven’s instructions.",
+      },
+      {
+        q: "How often should carpets be deep cleaned?",
+        a: "Typically every six to eighteen months, depending on how busy the area is and whether you have pets. Follow the carpet manufacturer’s advice.",
+      },
+      {
+        q: "Is a deep clean worth it if I already clean regularly?",
+        a: "Regular cleaning keeps surfaces tidy but often misses limescale, built-up grease and the edges of rooms. An occasional deep clean resets those.",
+      },
+      {
+        q: "How long does a deep clean take?",
+        a: "It depends on the size and condition of the home. We estimate the work when we prepare your quote.",
+      },
+    ],
+    serviceSlug: "deep-cleaning",
+    serviceLabel: "Deep Cleaning",
+    alsoServiceSlugs: ["residential-cleaning"],
+    relatedSlugs: [
+      "deep-cleaning-vs-regular-cleaning",
+      "what-affects-the-price-of-a-home-clean",
+      "end-of-tenancy-carpet-cleaning",
+    ],
+  },
 ];
 
 export function getGuide(slug: string): Guide | undefined {
