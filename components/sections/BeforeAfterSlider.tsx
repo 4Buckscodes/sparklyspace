@@ -41,7 +41,7 @@ export default function BeforeAfterSlider({ pair }: { pair: BeforeAfterPair }) {
         >
           <Image
             src={pair.before.src}
-            alt=""
+            alt={pair.before.alt}
             fill
             sizes="(min-width: 640px) 576px, 100vw"
             className="object-cover"

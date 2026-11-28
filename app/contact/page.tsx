@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Contact & Service Area | Sparkly Space Cleaning",
+  title: { absolute: "Contact & Service Area | Sparkly Space" },
   description: "Get in touch with Sparkly Space Cleaning Services. We serve Bournemouth, Christchurch, and Poole, postcodes BH1 to BH23.",
   alternates: { canonical: "/contact" },
 };

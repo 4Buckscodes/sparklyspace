@@ -55,7 +55,7 @@ export const locations: LocationArea[] = [
       },
     ],
     metaDescription:
-      "Professional cleaning services in Bournemouth (BH1–BH11). Residential, deep, end of tenancy, Airbnb & office cleaning by vetted, insured local cleaners. Request a quote.",
+      "Professional cleaning in Bournemouth (BH1–BH11): home, deep, end of tenancy, Airbnb and office cleaning by vetted, insured cleaners. Request a quote.",
   },
   {
     slug: "poole",
@@ -95,7 +95,7 @@ export const locations: LocationArea[] = [
       },
     ],
     metaDescription:
-      "Professional cleaning services in Poole (BH12–BH18). Residential, deep, end of tenancy, Airbnb & office cleaning by vetted, insured local cleaners. Request a quote.",
+      "Professional cleaning in Poole (BH12–BH18): home, deep, end of tenancy, Airbnb and office cleaning by vetted, insured cleaners. Request a quote.",
   },
   {
     slug: "christchurch",
@@ -133,7 +133,7 @@ export const locations: LocationArea[] = [
       },
     ],
     metaDescription:
-      "Professional cleaning services in Christchurch (BH23). Residential, deep, end of tenancy, Airbnb & office cleaning by vetted, insured local cleaners. Request a quote.",
+      "Professional cleaning in Christchurch (BH23): home, deep, end of tenancy, Airbnb and office cleaning by vetted, insured cleaners. Request a quote.",
   },
 ];
 

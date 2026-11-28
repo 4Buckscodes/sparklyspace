@@ -37,7 +37,7 @@ export const guides: Guide[] = [
     title: "End of Tenancy Cleaning Checklist for Bournemouth, Poole & Christchurch",
     shortTitle: "End of Tenancy Cleaning Checklist",
     metaDescription:
-      "A room-by-room end of tenancy cleaning checklist for tenants and landlords in Bournemouth, Poole and Christchurch. Use it to leave the property ready for checkout.",
+      "A room-by-room end of tenancy cleaning checklist for tenants and landlords in Bournemouth, Poole and Christchurch. Leave the property ready for checkout.",
     excerpt:
       "A room-by-room checklist covering kitchen, bathroom, bedrooms and living areas, so nothing is missed at checkout.",
     readMinutes: 5,
@@ -255,7 +255,7 @@ export const guides: Guide[] = [
     title: "Airbnb & Holiday Let Turnover Cleaning Checklist",
     shortTitle: "Airbnb Turnover Cleaning Checklist",
     metaDescription:
-      "A turnover checklist for Airbnb and holiday let hosts in Bournemouth, Poole and Christchurch: cleaning, linen, restocking and checking for damage between guests.",
+      "A turnover checklist for Airbnb and holiday let hosts in Bournemouth, Poole and Christchurch: cleaning, linen, restocking and damage checks.",
     excerpt:
       "What to do between guests: cleaning, linen, restocking and a quick property check, so every arrival is five-star ready.",
     readMinutes: 4,

@@ -125,7 +125,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
   "commercial-cleaning": {
     title: "Office Cleaning in Bournemouth & Poole | Sparkly Space",
     description:
-      "Office, retail and commercial cleaning in Bournemouth, Poole and Christchurch, scheduled early mornings, evenings or weekends around your business. Get a quote.",
+      "Office, retail and commercial cleaning in Bournemouth, Poole and Christchurch, early mornings, evenings or weekends around your business. Get a quote.",
     h1: "Office & Commercial Cleaning in Bournemouth, Poole & Christchurch",
     intro:
       "Scheduled cleaning for offices, retail units and gyms across Bournemouth, Poole and Christchurch. We keep the workplace clean and hygienic, and book visits around your operations so they do not get in the way.",

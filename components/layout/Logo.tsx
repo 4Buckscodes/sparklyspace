@@ -13,10 +13,10 @@ export default function Logo({ className = "h-10 w-auto", iconOnly = false, ligh
   return (
     <div className={`flex items-center gap-3 select-none ${className}`}>
       {/* Logo image. The source file is large, so next/image serves a small WebP.
-          Decorative when the brand name is shown beside it. */}
+          Keep a non-empty alt: search tools such as Bing flag empty alt text as missing. */}
       <Image
         src="/logo.png"
-        alt={iconOnly ? "Sparkly Space" : ""}
+        alt={iconOnly ? "Sparkly Space" : "Sparkly Space logo"}
         width={44}
         height={66}
         priority={priority}

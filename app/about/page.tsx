@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 import { processPhotos } from "@/lib/images";
 
 export const metadata: Metadata = {
-  title: "About Us | Professional Cleaning Services in Bournemouth",
+  title: { absolute: "About Sparkly Space | Bournemouth Cleaning Company" },
   description: "Learn about Sparkly Space, a professional cleaning company serving Bournemouth, Christchurch, and Poole with vetted, fully insured cleaners.",
   alternates: { canonical: "/about" },
 };
