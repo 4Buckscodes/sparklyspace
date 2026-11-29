@@ -11,7 +11,13 @@ type Choice = "granted" | "denied";
 
 function applyConsent(choice: Choice) {
   const w = window as unknown as { gtag?: (...args: unknown[]) => void };
-  w.gtag?.("consent", "update", { analytics_storage: choice });
+  // Accepting also lets Google Ads measure conversions (ad_storage / ad_user_data);
+  // ad_personalization stays denied, so no ad personalisation without a separate opt-in.
+  w.gtag?.("consent", "update", {
+    analytics_storage: choice,
+    ad_storage: choice,
+    ad_user_data: choice,
+  });
 }
 
 /**
@@ -65,8 +71,8 @@ export default function CookieBanner() {
     >
       <p className="text-sm font-bold text-slate-900">Cookies on Sparkly Space</p>
       <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
-        We&apos;d like to use analytics cookies to see which pages are useful and improve the site. They are optional and
-        don&apos;t collect your name or contact details.{" "}
+        We&apos;d like to use analytics and advertising-measurement cookies to see which pages are useful, improve the site and
+        measure our Google ads. They are optional and don&apos;t collect your name or contact details.{" "}
         <Link href="/privacy#cookies" className="text-sky-700 font-semibold hover:underline">
           Read more
         </Link>

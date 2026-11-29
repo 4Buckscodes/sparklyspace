@@ -5,7 +5,7 @@
  *   configured inside GTM, and the site does not load GA4 directly (avoids double counting).
  * - GA_ID: direct GA4 Measurement ID, used only when there is no GTM container.
  */
-export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-5XDTNPSW";
+export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-KKJ9BWFP";
 export const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "";
 
 /** True when any optional tracking is loaded, so the cookie banner is needed. */
