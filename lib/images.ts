@@ -297,6 +297,42 @@ const extraPhotos: JobPhoto[] = [
     title: "Filter mesh, up close",
     detail: "Built-up grease cleared from every strand of the mesh.",
   },
+  {
+    src: `${JOBS}/kitchen-sink.webp`,
+    alt: "Stainless steel kitchen sink and drainer cleaned and polished with the mixer tap wiped clean",
+    width: 1200,
+    height: 1600,
+    tag: "Kitchens",
+    title: "Sink and drainer",
+    detail: "Stainless steel descaled and polished, plughole and tap base included.",
+  },
+  {
+    src: `${JOBS}/toilet-corner.webp`,
+    alt: "Corner toilet cleaned and polished against freshly wiped wall tiles",
+    width: 1200,
+    height: 1600,
+    tag: "Bathrooms",
+    title: "Toilet and tiles",
+    detail: "Cistern, seat, base and surrounding tiles cleaned and disinfected.",
+  },
+  {
+    src: `${JOBS}/bathtub-clean.webp`,
+    alt: "White bath, taps and tiled surrounds cleaned in a family bathroom",
+    width: 1200,
+    height: 1600,
+    tag: "Bathrooms",
+    title: "Bath and surrounds",
+    detail: "Bath, taps, tiles and window sill cleaned and descaled.",
+  },
+  {
+    src: `${JOBS}/shower-enclosure.webp`,
+    alt: "Glass shower enclosure with chrome fittings and shower tray cleaned in a bathroom",
+    width: 1200,
+    height: 1600,
+    tag: "Bathrooms",
+    title: "Shower enclosure",
+    detail: "Glass, chrome fittings and tray cleaned and descaled.",
+  },
 ];
 
 const pairAsPhotos = (pair: BeforeAfterPair): JobPhoto[] => {
