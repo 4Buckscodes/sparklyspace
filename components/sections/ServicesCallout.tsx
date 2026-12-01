@@ -1,4 +1,5 @@
 import React from "react";
+import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import Link from "next/link";
 import { SprayBottle, ScrubBrush, Mop } from "@/components/icons/CleaningIcons";
 import { AirbnbIcon } from "@/components/icons/AirbnbIcon";
@@ -46,7 +47,7 @@ export default function ServicesCallout() {
   return (
     <section className="bg-white border-y border-slate-100 py-10 sm:py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12">
+        <Reveal className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12">
           <div>
             <h2 className="text-3xl font-extrabold text-slate-950 tracking-tight">Our Cleaning Services</h2>
             <p className="text-slate-500 text-sm mt-2">Comprehensive scopes, custom add-ons, and a personalised quote for every property.</p>
@@ -58,15 +59,15 @@ export default function ServicesCallout() {
             <span>Explore all services</span>
             <span className="text-xs">&rarr;</span>
           </Link>
-        </div>
+        </Reveal>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <RevealGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {serviceCards.map((s) => {
             const Icon = s.Icon;
             return (
-              <div
+              <RevealItem
                 key={s.title}
-                className="bg-slate-50 rounded-3xl p-6 border border-slate-100 flex flex-col justify-between hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+                className="bg-slate-50 rounded-3xl p-6 border border-slate-100 flex flex-col justify-between hover:shadow-lg hover:-translate-y-1 transition-[box-shadow,translate] duration-300"
               >
                 <div>
                   <div className={`h-14 w-14 rounded-2xl ${s.tile} flex items-center justify-center shadow-lg mb-4`}>
@@ -84,10 +85,10 @@ export default function ServicesCallout() {
                 >
                   Request a Quote
                 </Link>
-              </div>
+              </RevealItem>
             );
           })}
-        </div>
+        </RevealGroup>
       </div>
     </section>
   );

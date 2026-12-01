@@ -6,6 +6,7 @@ import Footer from "@/components/layout/Footer";
 import { Analytics } from "@vercel/analytics/next";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import CookieBanner from "@/components/CookieBanner";
+import ScrollProgress from "@/components/motion/ScrollProgress";
 import { localBusinessJsonLd } from "@/lib/seo";
 
 const inter = Inter({
@@ -88,6 +89,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-[#fffdf6] text-slate-900 font-sans pb-16 md:pb-0" suppressHydrationWarning>
+        <ScrollProgress />
         <Header />
         <main className="flex-1 flex flex-col">{children}</main>
         <Footer />

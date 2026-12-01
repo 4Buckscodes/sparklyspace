@@ -254,3 +254,70 @@ export const beforeAfterPairs: BeforeAfterPair[] = [
     kind: "pair",
   },
 ];
+
+/* ------------------------------------------------------------------ */
+/* Full gallery — every real job photo, used by /gallery and by the     */
+/* shuffling mosaic on the homepage                                     */
+/* ------------------------------------------------------------------ */
+
+const extraPhotos: JobPhoto[] = [
+  {
+    src: `${JOBS}/oven-glass-detail.webp`,
+    alt: "Open oven with the door glass cleaned until clear, during a deep clean",
+    width: 1200,
+    height: 1600,
+    tag: "Deep clean",
+    title: "Oven glass, crystal clear",
+    detail: "Baked-on film removed from the door glass, inside and out.",
+  },
+  {
+    src: `${JOBS}/towel-radiator.webp`,
+    alt: "Chrome towel radiator polished until free of water marks",
+    width: 1200,
+    height: 1600,
+    tag: "Bathrooms",
+    title: "Towel radiator",
+    detail: "Water marks and limescale polished off, rail by rail.",
+  },
+  {
+    src: `${JOBS}/extractor-filters-clean.webp`,
+    alt: "Cooker hood grease filters washed and left streak-free",
+    width: 1200,
+    height: 1600,
+    tag: "Kitchens",
+    title: "Extractor filters",
+    detail: "Grease filters soaked, scrubbed and rinsed streak-free.",
+  },
+  {
+    src: `${JOBS}/extractor-filter-detail.webp`,
+    alt: "Close-up of a cooker hood grease filter after degreasing",
+    width: 1200,
+    height: 1600,
+    tag: "Kitchens",
+    title: "Filter mesh, up close",
+    detail: "Built-up grease cleared from every strand of the mesh.",
+  },
+];
+
+const pairAsPhotos = (pair: BeforeAfterPair): JobPhoto[] => {
+  const job = pair.label.split(" — ")[0];
+  return [
+    { ...pair.before, tag: "Before & after", title: `Before: ${job}`, detail: pair.label },
+    { ...pair.after, tag: "Before & after", title: `After: ${job}`, detail: pair.label },
+  ];
+};
+
+/**
+ * Every photo in display order: the curated set, the extras, then the
+ * before/after frames. Deduplicated by `src` so a photo never shows twice.
+ */
+export const galleryPhotos: JobPhoto[] = (() => {
+  const seen = new Set<string>();
+  return [...jobPhotos, ...extraPhotos, ...beforeAfterPairs.flatMap(pairAsPhotos)].filter((p) => {
+    if (seen.has(p.src)) return false;
+    seen.add(p.src);
+    return true;
+  });
+})();
+
+export const galleryTags: string[] = Array.from(new Set(galleryPhotos.map((p) => p.tag)));

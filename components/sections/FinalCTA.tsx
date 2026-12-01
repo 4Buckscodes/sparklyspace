@@ -1,11 +1,12 @@
 import React from "react";
+import { Reveal } from "@/components/motion/Reveal";
 import Link from "next/link";
 import { Calendar } from "lucide-react";
 
 export default function FinalCTA() {
   return (
     <section className="bg-sky-900 text-white py-10 sm:py-16 text-center">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6">
+      <Reveal className="max-w-4xl mx-auto px-4 sm:px-6">
         <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
           Experience the Cleanliness You Deserve
         </h2>
@@ -19,7 +20,7 @@ export default function FinalCTA() {
           <Calendar className="h-5 w-5" />
           <span>Request a Quote</span>
         </Link>
-      </div>
+      </Reveal>
     </section>
   );
 }
