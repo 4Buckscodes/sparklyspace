@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { Calendar, Phone, MapPin, ShieldCheck, Images, ArrowDown } from "lucide-react";
+import { Calendar, Phone, MapPin, ShieldCheck, Images, ArrowRight } from "lucide-react";
 import HeroCarousel from "../HeroCarousel";
 
 export default function Hero() {
@@ -40,15 +40,15 @@ export default function Hero() {
               </a>
             </div>
 
-            {/* Pointer to the real-job photo gallery further down the page */}
+            {/* Opens the full real-job photo gallery */}
             <div className="mt-4 sm:mt-5 flex justify-center lg:justify-start">
               <Link
-                href="#our-work"
+                href="/gallery"
                 className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-sky-50/70 px-4 py-2 text-xs sm:text-sm font-bold text-sky-800 hover:bg-sky-100 hover:border-sky-300 transition-colors min-h-[40px]"
               >
                 <Images className="h-4 w-4 flex-shrink-0" aria-hidden="true" focusable="false" />
                 <span>See photos of our real jobs</span>
-                <ArrowDown className="h-3.5 w-3.5 flex-shrink-0" aria-hidden="true" focusable="false" />
+                <ArrowRight className="h-3.5 w-3.5 flex-shrink-0" aria-hidden="true" focusable="false" />
               </Link>
             </div>
 
