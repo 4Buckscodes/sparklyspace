@@ -11,7 +11,7 @@ import FAQ from "@/components/sections/FAQ";
 import FinalCTA from "@/components/sections/FinalCTA";
 
 import { coreValues, testimonials, faqs } from "@/data/home-content";
-import { jobPhotos, beforeAfterPairs } from "@/lib/images";
+import { galleryPhotos, beforeAfterPairs } from "@/lib/images";
 
 export default function Home() {
   const faqJsonLd = {
@@ -49,7 +49,10 @@ export default function Home() {
       <ServicesCallout />
 
       {/* 6. Proof of work — real job photography, room by room */}
-      <WorkGallery photos={jobPhotos} />
+      <WorkGallery
+        photos={galleryPhotos.filter((p) => !p.title.startsWith("Before:"))}
+        total={galleryPhotos.length}
+      />
 
       {/* 7. Before/after evidence — sliders for aligned shots, pairs otherwise */}
       <BeforeAfterProof pairs={beforeAfterPairs} />

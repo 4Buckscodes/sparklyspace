@@ -1,4 +1,5 @@
 import React from "react";
+import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { Quote, Star, ShieldCheck, MessageSquare } from "lucide-react";
 import { Testimonial } from "@/data/home-content";
 import { GBP_URL } from "@/lib/seo";
@@ -17,7 +18,7 @@ const ACCENTS = [
 export default function Testimonials({ items }: TestimonialsProps) {
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-      <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+      <Reveal className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-sky-100 text-sky-800 border border-sky-200">
           <MessageSquare className="h-3.5 w-3.5 text-sky-600" aria-hidden="true" focusable="false" />
           <span>Customer Testimonials</span>
@@ -28,15 +29,15 @@ export default function Testimonials({ items }: TestimonialsProps) {
         <p className="mt-3 text-slate-500 text-sm sm:text-base">
           Trusted by households and companies across Bournemouth, Christchurch, and Poole.
         </p>
-      </div>
+      </Reveal>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+      <RevealGroup className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8" stagger={0.14}>
         {items.map((t, idx) => {
           const accent = ACCENTS[idx % ACCENTS.length];
           return (
-            <div
+            <RevealItem
               key={idx}
-              className={`relative bg-white rounded-3xl p-6 sm:p-8 border border-slate-100 border-l-4 ${accent.bar} shadow-[0_8px_30px_rgb(0,0,0,0.02)] hover:shadow-[0_15px_40px_rgba(0,0,0,0.06)] hover:-translate-y-1.5 transition-all duration-300 ease-out flex flex-col`}
+              className={`relative bg-white rounded-3xl p-6 sm:p-8 border border-slate-100 border-l-4 ${accent.bar} shadow-[0_8px_30px_rgb(0,0,0,0.02)] hover:shadow-[0_15px_40px_rgba(0,0,0,0.06)] hover:-translate-y-1.5 transition-[box-shadow,translate] duration-300 ease-out flex flex-col`}
             >
               {/* Watermark quote glyph */}
               <Quote className="absolute top-6 right-6 h-8 w-8 text-slate-100" aria-hidden="true" focusable="false" />
@@ -73,13 +74,13 @@ export default function Testimonials({ items }: TestimonialsProps) {
                   <ShieldCheck className="h-3 w-3 text-sky-600" aria-hidden="true" focusable="false" /> Verified Clean
                 </span>
               </div>
-            </div>
+            </RevealItem>
           );
         })}
-      </div>
+      </RevealGroup>
 
       {/* Read reviews on Google — links to the real Google Business Profile */}
-      <div className="mt-10 sm:mt-12 flex justify-center">
+      <Reveal className="mt-10 sm:mt-12 flex justify-center">
         <a
           href={GBP_URL}
           target="_blank"
@@ -94,7 +95,7 @@ export default function Testimonials({ items }: TestimonialsProps) {
           <span>Read our reviews on Google</span>
           <span aria-hidden="true" className="text-sky-600 transition-transform group-hover:translate-x-0.5">&rarr;</span>
         </a>
-      </div>
+      </Reveal>
     </section>
   );
 }

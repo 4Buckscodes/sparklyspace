@@ -6,7 +6,7 @@ import { guides } from "@/data/guides";
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://sparklyspace.co.uk";
 
-  const routes = ["", "/services", "/landlords", "/guides", "/book", "/about", "/contact", "/privacy", "/terms"].map((route) => ({
+  const routes = ["", "/services", "/landlords", "/guides", "/gallery", "/book", "/about", "/contact", "/privacy", "/terms"].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,

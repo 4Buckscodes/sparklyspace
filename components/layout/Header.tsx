@@ -40,7 +40,7 @@ export default function Header() {
     { name: "Home", href: "/" },
     { name: "Services", href: "/services" },
     { name: "Guides", href: "/guides" },
-    { name: "Our Work", href: "/#our-work" },
+    { name: "Gallery", href: "/gallery" },
     { name: "About Us", href: "/about" },
     { name: "Contact", href: "/contact" },
   ];
