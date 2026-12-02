@@ -11,6 +11,6 @@ const server = http.createServer((q, r) => { const f = path.join(root, decodeURI
   fs.mkdirSync(out, { recursive: true });
   const stills = process.env.STILLS; const fps = 30;
   if (stills) { for (const t of stills.split(',')) { await p.evaluate(t => window.renderFrame(t), +t); await p.screenshot({ path: `${out}/still_${t}.png` }); } }
-  else { const n = Math.round((await p.evaluate('window.DURATION')) * fps); for (let i = 0; i < n; i++) { await p.evaluate(t => window.renderFrame(t), i / fps); await p.screenshot({ path: `${out}/f_${String(i).padStart(4,'0')}.png` }); if (i % 90 === 0) console.log(i, '/', n); } }
+  else { const n = Math.round((await p.evaluate('window.DURATION')) * fps); for (let i = +(process.env.START || 0); i < Math.min(n, +(process.env.END || n)); i++) { await p.evaluate(t => window.renderFrame(t), i / fps); await p.screenshot({ path: `${out}/f_${String(i).padStart(4,'0')}.png` }); if (i % 90 === 0) console.log(i, '/', n); } }
   await b.close(); server.close();
 })();
