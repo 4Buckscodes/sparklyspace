@@ -82,6 +82,8 @@ export default function Footer() {
             <Link href="/landlords" className="text-slate-300 hover:text-white transition-colors">Landlords &amp; Letting Agents</Link>
             <span aria-hidden="true" className="text-slate-600">·</span>
             <Link href="/guides" className="text-slate-300 hover:text-white transition-colors">Cleaning Guides</Link>
+            <span aria-hidden="true" className="text-slate-600">·</span>
+            <Link href="/review" className="text-slate-300 hover:text-white transition-colors">Leave a Review</Link>
           </div>
         </nav>
 
