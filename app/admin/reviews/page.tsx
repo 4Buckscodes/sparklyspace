@@ -38,12 +38,15 @@ export default function AdminReviewsPage() {
   const [customerPhone, setCustomerPhone] = useState("");
   const [service, setService] = useState("Regular domestic cleaning");
   const [copied, setCopied] = useState(false);
+  const [origin, setOrigin] = useState("");
+
+  useEffect(() => { setOrigin(window.location.origin); }, []);
 
   const reviewLink = useMemo(() => {
-    if (typeof window === "undefined") return "";
+    if (!origin) return "";
     const params = new URLSearchParams({ name: customerName, service });
-    return `${window.location.origin}/review?${params.toString()}`;
-  }, [customerName, service]);
+    return `${origin}/review?${params.toString()}`;
+  }, [customerName, service, origin]);
 
   async function loadReviews(nextFilter = filter) {
     setLoading(true);
@@ -110,12 +113,16 @@ export default function AdminReviewsPage() {
   const openWhatsApp = () => {
     const phone = customerPhone.replace(/\D/g, "");
     if (!phone) { setError("Add the customer's phone number, including country code, before opening WhatsApp."); return; }
-    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(invitationText.replace(reviewLink, reviewLink.replace("&", "&source=whatsapp")))}`, "_blank", "noopener,noreferrer");
+    const url = new URL(reviewLink);
+    url.searchParams.set("source", "whatsapp");
+    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(invitationText.replace(reviewLink, url.toString()))}`, "_blank", "noopener,noreferrer");
   };
 
   const openEmail = () => {
     if (!customerEmail) { setError("Add the customer's email address before opening an email."); return; }
-    const link = reviewLink ? reviewLink + "&source=email" : "";
+    const emailUrl = reviewLink ? new URL(reviewLink) : null;
+    emailUrl?.searchParams.set("source", "email");
+    const link = emailUrl?.toString() || "";
     const body = `Hi ${customerName || "there"},\n\nThank you for choosing Sparkly Space. We'd really appreciate a few minutes of your time to share feedback about your ${service.toLowerCase()}.\n\nPlease leave your review here: ${link}\n\nThank you,\nSparkly Space`;
     window.location.href = `mailto:${encodeURIComponent(customerEmail)}?subject=${encodeURIComponent("How was your Sparkly Space clean?")}&body=${encodeURIComponent(body)}`;
   };
