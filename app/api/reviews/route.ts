@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getSupabaseServerClient } from "@/lib/supabase/server";
+import { createClient } from "@supabase/supabase-js";
 
 export const runtime = "nodejs";
 
@@ -27,8 +27,10 @@ export async function POST(request: NextRequest) {
   if (!Number.isInteger(rating) || rating < 1 || rating > 5) return NextResponse.json({ success: false, error: "Please choose a star rating." }, { status: 400 });
   if (reviewText.length < 10 || reviewText.length > 2000) return NextResponse.json({ success: false, error: "Please write at least 10 characters (maximum 2,000)." }, { status: 400 });
 
-  const supabase = getSupabaseServerClient();
-  if (!supabase) return NextResponse.json({ success: false, error: "Review submissions are temporarily unavailable. Please contact us directly." }, { status: 503 });
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!supabaseUrl || !anonKey) return NextResponse.json({ success: false, error: "Review submissions are temporarily unavailable. Please contact us directly." }, { status: 503 });
+  const supabase = createClient(supabaseUrl, anonKey, { auth: { persistSession: false, autoRefreshToken: false } });
 
   const source = body.source === "whatsapp" || body.source === "email" ? body.source : "website";
   const { error } = await supabase.from("service_reviews").insert({
