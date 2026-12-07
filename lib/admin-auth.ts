@@ -71,3 +71,20 @@ export const sessionCookieOptions = {
   path: "/",
   maxAge: SESSION_DAYS * 24 * 60 * 60,
 };
+
+/** Reviewer-only routes (bookings, calendar). Returns true when the request may proceed. */
+export const isReviewer = (request: NextRequest) => getRole(request) === "review";
+
+/**
+ * Calendar apps (Apple/Google) can't send a login cookie, so the .ics feed is
+ * protected by a secret token in its URL instead. The token is derived from the
+ * passwords, so there is nothing extra to configure, and changing either
+ * password invalidates old subscription links.
+ */
+export const calendarFeedToken = () =>
+  createHmac("sha256", signingKey()).update("calendar-feed-v1").digest("base64url");
+
+export function isValidFeedToken(token: string | null | undefined): boolean {
+  if (!token || !isAuthConfigured()) return false;
+  return safeEqual(token, calendarFeedToken());
+}

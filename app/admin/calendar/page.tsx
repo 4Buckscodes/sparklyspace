@@ -1,19 +1,25 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Calendar as CalendarIcon, CheckCircle2, Clock, XCircle, RefreshCw, ExternalLink, Copy, Check, PlusCircle } from "lucide-react";
+import { Calendar as CalendarIcon, CheckCircle2, Clock, XCircle, RefreshCw, ExternalLink, Copy, Check, PlusCircle, Loader2, LogOut } from "lucide-react";
+import LoginForm from "@/components/admin/LoginForm";
 import { Booking, BookingStatus } from "@/lib/types/booking";
 
-export default function AdminCalendarPage() {
+function CalendarDashboard({ onSignOut }: { onSignOut: () => void }) {
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [filter, setFilter] = useState<string>("all");
   const [copiedFeed, setCopiedFeed] = useState<boolean>(false);
   const [message, setMessage] = useState<string | null>(null);
 
-  const icalUrl = typeof window !== "undefined"
-    ? `${window.location.origin}/api/calendar/feed.ics`
-    : "https://sparklyspace.co.uk/api/calendar/feed.ics";
+  // Private subscription link: the feed lists customer details, so it carries a secret token.
+  const [icalUrl, setIcalUrl] = useState<string>("");
+  useEffect(() => {
+    fetch("/api/admin/calendar-link", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d) => d.success && setIcalUrl(d.url))
+      .catch(() => undefined);
+  }, []);
 
   const fetchBookings = async () => {
     setLoading(true);
@@ -89,6 +95,7 @@ export default function AdminCalendarPage() {
   };
 
   const copyICalFeed = () => {
+    if (!icalUrl) return;
     navigator.clipboard.writeText(icalUrl);
     setCopiedFeed(true);
     setTimeout(() => setCopiedFeed(false), 3000);
@@ -108,7 +115,16 @@ export default function AdminCalendarPage() {
   return (
     <div className="min-h-screen bg-slate-50 py-10 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-8">
-        
+        <div className="flex justify-end">
+          <button
+            type="button"
+            onClick={onSignOut}
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-white px-3 text-sm font-bold text-slate-600 ring-1 ring-slate-200 hover:bg-slate-100"
+          >
+            <LogOut className="h-4 w-4" aria-hidden="true" /> Sign out
+          </button>
+        </div>
+
         {/* Header */}
         <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
@@ -170,7 +186,7 @@ export default function AdminCalendarPage() {
               To sync scheduled cleans with Apple Calendar on iPhone or Mac, open Calendar &gt; File &gt; New Calendar Subscription, and paste the URL:
             </p>
             <div className="bg-slate-100 p-2.5 rounded-xl text-slate-700 text-xs font-mono break-all flex items-center justify-between">
-              <span>{icalUrl}</span>
+              <span>{icalUrl || "Loading your private link…"}</span>
             </div>
           </div>
 
@@ -319,4 +335,66 @@ export default function AdminCalendarPage() {
       </div>
     </div>
   );
+}
+
+type Session = { role: "upload" | "review" | null; authConfigured: boolean };
+
+/** Bookings contain customer details, so the calendar is reviewer-only. */
+export default function AdminCalendarPage() {
+  const [session, setSession] = useState<Session | null>(null);
+
+  const load = async () => {
+    const res = await fetch("/api/admin/login", { cache: "no-store" });
+    setSession(await res.json());
+  };
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    load();
+  }, []);
+
+  const signOut = async () => {
+    await fetch("/api/admin/login", { method: "DELETE" });
+    load();
+  };
+
+  if (!session) {
+    return (
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center text-sm text-slate-500">
+        <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" /> Loading…
+      </div>
+    );
+  }
+
+  if (!session.authConfigured) {
+    return (
+      <div className="min-h-screen bg-slate-50 px-4 py-16">
+        <div className="mx-auto max-w-md rounded-3xl border border-amber-200 bg-amber-50 p-6 text-sm leading-relaxed text-amber-950">
+          <h1 className="text-lg font-extrabold">Admin login isn&rsquo;t set up yet</h1>
+          <p className="mt-2">
+            Add <code className="rounded bg-amber-100 px-1">PHOTO_UPLOAD_PASSWORD</code> and{" "}
+            <code className="rounded bg-amber-100 px-1">PHOTO_REVIEW_PASSWORD</code> to the website&rsquo;s settings and
+            redeploy. The calendar opens with the review password.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (session.role !== "review") {
+    return (
+      <div className="min-h-screen bg-slate-50 px-4 py-16">
+        <LoginForm
+          onSignedIn={load}
+          hint={
+            session.role === "upload"
+              ? "The calendar is for the owner. Enter the review password."
+              : "Enter the review password to see bookings."
+          }
+        />
+      </div>
+    );
+  }
+
+  return <CalendarDashboard onSignOut={signOut} />;
 }
