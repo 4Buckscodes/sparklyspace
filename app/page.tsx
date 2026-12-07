@@ -11,9 +11,15 @@ import FAQ from "@/components/sections/FAQ";
 import FinalCTA from "@/components/sections/FinalCTA";
 
 import { coreValues, testimonials, faqs } from "@/data/home-content";
-import { galleryPhotos, beforeAfterPairs } from "@/lib/images";
+import { composeGallery } from "@/lib/images";
+import { getApprovedPhotos } from "@/lib/job-photos";
 
-export default function Home() {
+// New staff-approved photos also appear immediately (approval triggers a refresh);
+// this is the safety net.
+export const revalidate = 300;
+
+export default async function Home() {
+  const gallery = composeGallery(await getApprovedPhotos());
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -50,12 +56,12 @@ export default function Home() {
 
       {/* 6. Proof of work — real job photography, room by room */}
       <WorkGallery
-        photos={galleryPhotos.filter((p) => !p.title.startsWith("Before:"))}
-        total={galleryPhotos.length}
+        photos={gallery.photos.filter((p) => !p.title.startsWith("Before:"))}
+        total={gallery.photos.length}
       />
 
       {/* 7. Before/after evidence — sliders for aligned shots, pairs otherwise */}
-      <BeforeAfterProof pairs={beforeAfterPairs} />
+      <BeforeAfterProof pairs={gallery.pairs} />
 
       {/* 8. Client feedback slide details */}
       <Testimonials items={testimonials} />

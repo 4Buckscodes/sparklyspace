@@ -47,7 +47,7 @@ export default function BeforeAfterProof({ pairs }: { pairs: BeforeAfterPair[] }
             className={`grid gap-8 sm:gap-10 ${sliders.length > 1 ? "sm:grid-cols-2" : ""}`}
           >
             {sliders.map((pair, i) => (
-              <Reveal key={pair.label} delay={i * 0.12} distance={32}>
+              <Reveal key={pair.before.src} delay={i * 0.12} distance={32}>
                 <BeforeAfterSlider pair={pair} />
               </Reveal>
             ))}
@@ -61,7 +61,7 @@ export default function BeforeAfterProof({ pairs }: { pairs: BeforeAfterPair[] }
             }`}
           >
             {sideBySide.map((pair, i) => (
-              <Reveal key={pair.label} delay={i * 0.12} distance={32}>
+              <Reveal key={pair.before.src} delay={i * 0.12} distance={32}>
               <figure>
                 <div className="grid grid-cols-2 gap-1 overflow-hidden rounded-2xl bg-slate-200">
                   <div

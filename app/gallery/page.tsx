@@ -4,7 +4,10 @@ import { ArrowRight, Camera } from "lucide-react";
 import type { Metadata } from "next";
 import GalleryGrid from "@/components/gallery/GalleryGrid";
 import { Reveal } from "@/components/motion/Reveal";
-import { galleryPhotos, galleryTags } from "@/lib/images";
+import { composeGallery } from "@/lib/images";
+import { getApprovedPhotos } from "@/lib/job-photos";
+
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Gallery: Our Cleaning Work",
@@ -13,15 +16,16 @@ export const metadata: Metadata = {
   alternates: { canonical: "/gallery" },
 };
 
-export default function GalleryPage() {
+export default async function GalleryPage() {
+  const gallery = composeGallery(await getApprovedPhotos());
   const galleryJsonLd = {
     "@context": "https://schema.org",
     "@type": "ImageGallery",
     name: "Sparkly Space cleaning gallery",
     url: "https://sparklyspace.co.uk/gallery",
-    image: galleryPhotos.map((p) => ({
+    image: gallery.photos.map((p) => ({
       "@type": "ImageObject",
-      contentUrl: `https://sparklyspace.co.uk${p.src}`,
+      contentUrl: p.src.startsWith("http") ? p.src : `https://sparklyspace.co.uk${p.src}`,
       description: p.alt,
       name: p.title,
     })),
@@ -42,7 +46,7 @@ export default function GalleryPage() {
           </p>
         </Reveal>
 
-        <GalleryGrid photos={galleryPhotos} tags={galleryTags} />
+        <GalleryGrid photos={gallery.photos} tags={gallery.tags} />
 
         <Reveal className="mt-12 sm:mt-16 rounded-3xl bg-sky-900 px-6 py-10 text-center text-white">
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">Want results like these at your place?</h2>

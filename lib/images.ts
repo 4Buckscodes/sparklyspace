@@ -343,17 +343,30 @@ const pairAsPhotos = (pair: BeforeAfterPair): JobPhoto[] => {
   ];
 };
 
+/** Photos approved through /admin/photos, merged in ahead of the built-in set. */
+export interface LivePhotos {
+  photos: JobPhoto[];
+  pairs: BeforeAfterPair[];
+}
+
+const NO_LIVE: LivePhotos = { photos: [], pairs: [] };
+
 /**
- * Every photo in display order: the curated set, the extras, then the
- * before/after frames. Deduplicated by `src` so a photo never shows twice.
+ * Everything the site shows, in display order: newly approved uploads first,
+ * then the curated set, the extras, then the before/after frames.
+ * Deduplicated by `src` so a photo never shows twice.
  */
-export const galleryPhotos: JobPhoto[] = (() => {
+export function composeGallery(live: LivePhotos = NO_LIVE) {
+  const pairs = [...live.pairs, ...beforeAfterPairs];
   const seen = new Set<string>();
-  return [...jobPhotos, ...extraPhotos, ...beforeAfterPairs.flatMap(pairAsPhotos)].filter((p) => {
+  const photos = [...live.photos, ...jobPhotos, ...extraPhotos, ...pairs.flatMap(pairAsPhotos)].filter((p) => {
     if (seen.has(p.src)) return false;
     seen.add(p.src);
     return true;
   });
-})();
+  return { photos, pairs, tags: Array.from(new Set(photos.map((p) => p.tag))) };
+}
 
-export const galleryTags: string[] = Array.from(new Set(galleryPhotos.map((p) => p.tag)));
+const builtIn = composeGallery();
+export const galleryPhotos: JobPhoto[] = builtIn.photos;
+export const galleryTags: string[] = builtIn.tags;
