@@ -142,6 +142,26 @@ export const serviceSeo: Record<string, ServiceSeo> = {
         q: "What does an office clean include?",
         a: "Desks and high-contact touchpoints, staff kitchens, breakrooms and washrooms, desk bins and recycling, floors, reception areas, entrance doors and glass partitions. The full checklist is on this page.",
       },
+      {
+        q: "How much does commercial cleaning cost in Bournemouth?",
+        a: "It depends on the size of the premises, how often we visit, the number of washrooms and kitchens, the type of flooring and the hours you need. We quote each site individually after a short walkthrough or a conversation, and quotes are free. Our guide on what affects the price of office cleaning explains the factors.",
+      },
+      {
+        q: "How often should an office be cleaned?",
+        a: "Most offices choose a daily, several-times-a-week or weekly visit depending on staff numbers and footfall. Washrooms, kitchens and shared touchpoints are the areas that benefit most from frequent visits. We will suggest a schedule when we quote.",
+      },
+      {
+        q: "Do I have to sign a long contract?",
+        a: "Tell us what you are looking for when you request a quote, whether that is a regular schedule or a one-off clean, and we will confirm the terms in writing before work starts.",
+      },
+      {
+        q: "How do you handle keys and building access?",
+        a: "If we clean out of hours we agree access with you beforehand, such as a key, a fob or a keyholder. We can discuss alarm codes and security procedures during the walkthrough.",
+      },
+      {
+        q: "Which areas of Dorset do you cover for commercial cleaning?",
+        a: "We cover Bournemouth, Poole and Christchurch, postcodes BH1 to BH23. Contact us if you are just outside that area and we will tell you whether we can help.",
+      },
       QUOTE_FAQ,
     ],
   },

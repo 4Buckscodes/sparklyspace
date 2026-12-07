@@ -802,6 +802,212 @@ export const guides: Guide[] = [
       "what-affects-the-price-of-a-home-clean",
     ],
   },
+  {
+    slug: "what-affects-the-price-of-office-cleaning",
+    title: "What Affects the Price of Office Cleaning in Bournemouth, Poole & Christchurch?",
+    shortTitle: "What Affects the Price of Office Cleaning",
+    metaDescription:
+      "The factors that decide what office and commercial cleaning costs in Bournemouth, Poole and Christchurch: size, frequency, washrooms, hours and more.",
+    excerpt:
+      "Size, frequency, washrooms, flooring and timing: the factors behind an office cleaning quote, and how to get an accurate one.",
+    readMinutes: 4,
+    updated: "2026-12-07",
+    intro:
+      "There is no single price for office cleaning, because no two workplaces are the same. A small studio visited weekly and a busy open-plan office cleaned every evening need very different amounts of time. These are the factors that decide the price, so you know what to tell a cleaning company to get an accurate quote.",
+    sections: [
+      {
+        heading: "Size and layout of the premises",
+        paragraphs: [
+          "Floor area is the starting point, but layout matters as much. Many small rooms take longer than one large open space, and multiple floors add time moving equipment between them.",
+        ],
+      },
+      {
+        heading: "How often the cleaner visits",
+        paragraphs: [
+          "Visit frequency changes the work done on each visit. A daily clean can concentrate on touchpoints, bins, kitchens and washrooms, while a weekly clean has more to catch up on each time.",
+        ],
+      },
+      {
+        heading: "Washrooms, kitchens and shared areas",
+        bullets: [
+          "The number of toilets, basins and showers",
+          "Staff kitchens, breakrooms and dishwashers",
+          "Reception, meeting rooms and communal areas",
+        ],
+      },
+      {
+        heading: "Floors and surfaces",
+        paragraphs: [
+          "Carpet, hard flooring and glass each need different equipment and time. Large amounts of glass, such as partitions and entrance doors, add polishing time.",
+        ],
+      },
+      {
+        heading: "Timing and access",
+        paragraphs: [
+          "Early morning, evening and weekend visits are common because they avoid disrupting your team. Access arrangements such as keys, fobs and alarm codes are agreed in advance.",
+        ],
+      },
+      {
+        heading: "What to tell a cleaning company",
+        bullets: [
+          "Address and approximate size of the premises",
+          "Number of floors, washrooms and kitchens",
+          "How many staff are on site and how busy it is",
+          "How often you want visits and at what times",
+          "Anything specific, such as carpets, windows or a one-off deep clean",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "How much does office cleaning cost?",
+        a: "It depends on the size of the premises, how often you need visits, the number of washrooms and kitchens and the hours. We quote each site individually and quotes are free.",
+      },
+      {
+        q: "Can you give a quote without visiting?",
+        a: "Often yes. Photos, a short video or a quick call can be enough for a small office. For larger sites we may suggest a short walkthrough so the quote is accurate.",
+      },
+    ],
+    serviceSlug: "commercial-cleaning",
+    serviceLabel: "Commercial & Office Cleaning",
+    relatedSlugs: [
+      "how-often-should-an-office-be-cleaned",
+      "office-cleaning-checklist",
+      "what-affects-the-price-of-a-home-clean",
+    ],
+  },
+  {
+    slug: "how-often-should-an-office-be-cleaned",
+    title: "How Often Should an Office Be Cleaned?",
+    shortTitle: "How Often Should an Office Be Cleaned?",
+    metaDescription:
+      "How often should an office be cleaned? A practical guide to daily, weekly and deeper cleaning schedules for offices in Bournemouth, Poole and Christchurch.",
+    excerpt:
+      "Daily, several times a week or weekly: how to choose a cleaning schedule that fits your team size and footfall.",
+    readMinutes: 4,
+    updated: "2026-12-07",
+    intro:
+      "The right cleaning frequency for an office depends on how many people use it, how much visitors come through and what the space is used for. There is no legal formula for most offices, but there are sensible rules of thumb that keep a workplace clean without overspending.",
+    sections: [
+      {
+        heading: "Daily cleaning",
+        paragraphs: [
+          "Best for busy offices, shared workspaces and anywhere with regular visitors. A daily visit keeps washrooms, kitchens and bins fresh and tackles high-contact surfaces like door handles, light switches and shared equipment.",
+        ],
+      },
+      {
+        heading: "Two to three times a week",
+        paragraphs: [
+          "A good balance for small and medium offices. Washrooms, kitchens and floors are cleaned on each visit, with desks and touchpoints wiped over.",
+        ],
+      },
+      {
+        heading: "Weekly cleaning",
+        paragraphs: [
+          "Suitable for small offices with few staff, such as a studio or professional practice. Expect a thorough clean of floors, washrooms and kitchen once a week.",
+        ],
+      },
+      {
+        heading: "Deeper cleans",
+        bullets: [
+          "Carpets and hard floors: every few months, or sooner in high-traffic areas",
+          "Interior windows and glass partitions: monthly or quarterly",
+          "Kitchen appliances such as microwaves and fridges: regularly, depending on use",
+        ],
+      },
+      {
+        heading: "How to choose",
+        paragraphs: [
+          "Start with the busiest areas: washrooms, kitchens and reception. If these look tired by the end of the week, increase the frequency or add a mid-week visit.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Can the cleaning be done outside working hours?",
+        a: "Yes. Early morning, evening and weekend visits are available so your team and visitors are not disturbed.",
+      },
+      {
+        q: "Can I change the schedule later?",
+        a: "Yes. Tell us if your needs change, for example a busier season or a new team, and we will agree an updated schedule.",
+      },
+    ],
+    serviceSlug: "commercial-cleaning",
+    serviceLabel: "Commercial & Office Cleaning",
+    relatedSlugs: [
+      "what-affects-the-price-of-office-cleaning",
+      "office-cleaning-checklist",
+      "how-often-to-deep-clean-a-house",
+    ],
+  },
+  {
+    slug: "office-cleaning-checklist",
+    title: "Office Cleaning Checklist: What a Commercial Clean Should Cover",
+    shortTitle: "Office Cleaning Checklist",
+    metaDescription:
+      "A practical office cleaning checklist for businesses in Bournemouth, Poole and Christchurch: desks, kitchens, washrooms, floors and reception.",
+    excerpt:
+      "What a proper commercial office clean should cover, area by area, so you know what to expect from your cleaner.",
+    readMinutes: 4,
+    updated: "2026-12-07",
+    intro:
+      "A written checklist keeps an office clean consistent from one visit to the next and makes it easy to check the work. Use this as a starting point and add anything specific to your premises.",
+    sections: [
+      {
+        heading: "Work areas",
+        bullets: [
+          "Desks wiped, including keyboards, phones and other high-contact items where staff allow",
+          "Bins emptied and recycling sorted",
+          "Floors vacuumed or mopped",
+          "Skirting boards, window sills and shelves dusted",
+        ],
+      },
+      {
+        heading: "Kitchens and breakrooms",
+        bullets: [
+          "Worktops, sinks and taps cleaned and disinfected",
+          "Tables, chairs and microwave exteriors wiped",
+          "Fridge exteriors and handles cleaned",
+          "Bins emptied and floor mopped",
+        ],
+      },
+      {
+        heading: "Washrooms",
+        bullets: [
+          "Toilets, urinals and basins cleaned and disinfected",
+          "Mirrors, taps and dispensers wiped",
+          "Consumables restocked where provided",
+          "Floors mopped and bins emptied",
+        ],
+      },
+      {
+        heading: "Reception and shared areas",
+        bullets: [
+          "Entrance doors and glass partitions polished",
+          "Reception desk and waiting area wiped and tidied",
+          "Door handles, light switches and handrails disinfected",
+          "Entrance mats and floors cleaned",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Can the checklist be tailored to my premises?",
+        a: "Yes. Tell us what matters most, such as a gym, a retail unit or a clinic, and we will build a checklist around it when we quote.",
+      },
+      {
+        q: "Do you supply cleaning products?",
+        a: "Tell us your preferences when you request a quote, including any eco-friendly or product requirements, and we will confirm what is included.",
+      },
+    ],
+    serviceSlug: "commercial-cleaning",
+    serviceLabel: "Commercial & Office Cleaning",
+    relatedSlugs: [
+      "what-affects-the-price-of-office-cleaning",
+      "how-often-should-an-office-be-cleaned",
+      "deep-cleaning-vs-regular-cleaning",
+    ],
+  },
 ];
 
 export function getGuide(slug: string): Guide | undefined {
