@@ -30,3 +30,14 @@ Staff upload job photos at **/admin/photos**. Nothing goes on the public site un
 - Each file must be under 2 MB after the browser shrinks it, and each request under 4.2 MB (Vercel's cap is 4.5 MB).
 - Changing either password signs everyone out.
 - Without Supabase configured, `next dev` uses an in-memory test store. Production shows a "not connected" notice instead.
+
+## Booking calendar login
+
+`/admin/calendar` (and the booking list/edit APIs) now need the **review** password. Staff with only the upload password are turned away.
+
+- The public booking form still works: it can only create *pending* enquiries.
+- The Apple/Google calendar feed now needs a private link. Open `/admin/calendar` and copy the link it shows.
+  **Anyone already subscribed to the old link will need to re-subscribe with the new one.**
+- Changing either password invalidates the feed link and signs everyone out.
+- Run `supabase/migrations/20261207010000_lock_down_bookings.sql` **after** `SUPABASE_SERVICE_ROLE_KEY` is live in Vercel.
+  It removes the old policies that let the public database key read and edit bookings directly.

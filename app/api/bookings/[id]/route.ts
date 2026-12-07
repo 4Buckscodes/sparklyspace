@@ -2,11 +2,15 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getSupabaseServerClient } from '@/lib/supabase/server';
 import { updateGoogleCalendarEvent, deleteGoogleCalendarEvent } from '@/lib/calendar/google';
 import { inMemoryBookings } from '../route';
+import { isReviewer } from '@/lib/admin-auth';
 
 export async function PATCH(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  if (!isReviewer(request)) {
+    return NextResponse.json({ success: false, error: 'Please sign in.' }, { status: 401 });
+  }
   try {
     const { id } = await params;
     const body = await request.json();

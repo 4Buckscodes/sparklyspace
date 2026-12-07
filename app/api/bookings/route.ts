@@ -2,11 +2,17 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getSupabaseServerClient } from '@/lib/supabase/server';
 import { createGoogleCalendarEvent } from '@/lib/calendar/google';
 import { Booking, BookingInsert } from '@/lib/types/booking';
+import { isReviewer } from '@/lib/admin-auth';
 
 // In-memory fallback cache so bookings work even before database table creation
 export const inMemoryBookings: Booking[] = [];
 
 export async function GET(request: NextRequest) {
+  // Listing bookings exposes customer details: reviewer login required.
+  if (!isReviewer(request)) {
+    return NextResponse.json({ success: false, error: 'Please sign in.' }, { status: 401 });
+  }
+
   const supabase = getSupabaseServerClient();
   const searchParams = request.nextUrl.searchParams;
   const status = searchParams.get('status');
@@ -63,7 +69,8 @@ export async function POST(request: NextRequest) {
       property_details: body.property_details || {},
       scheduled_start,
       scheduled_end,
-      status: body.status || 'pending',
+      // The public booking form can only ever create pending enquiries.
+      status: isReviewer(request) ? body.status || 'pending' : 'pending',
       notes: body.notes || '',
     };
 
