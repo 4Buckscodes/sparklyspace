@@ -13,7 +13,7 @@ export default function OpenGraphImage() {
         <div style={{ display: "flex", position: "relative", flexDirection: "column", justifyContent: "space-between", padding: "48px 66px", width: "100%" }}>
           <div style={{ display: "flex", alignItems: "center" }}>
             <div style={{ display: "flex", background: "#fff", borderRadius: 14, padding: "8px 14px", width: 210, height: 82, alignItems: "center", justifyContent: "center" }}>
-              <img src="https://sparklyspace.co.uk/logo.png" width="184" height="66" style={{ objectFit: "contain" }} />
+              <img src="https://sparklyspace.co.uk/logo.png" width="184" height="52" style={{ objectFit: "contain" }} />
             </div>
             <div style={{ display: "flex", marginLeft: 22, color: "#F5C451", fontSize: 17, fontWeight: 800, letterSpacing: 1 }}>"SPARKLY SPACE • SERVICE DETAILS"</div>
           </div>
