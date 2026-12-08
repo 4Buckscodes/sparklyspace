@@ -41,3 +41,16 @@ Staff upload job photos at **/admin/photos**. Nothing goes on the public site un
 - Changing either password invalidates the feed link and signs everyone out.
 - Run `supabase/migrations/20261207010000_lock_down_bookings.sql` **after** `SUPABASE_SERVICE_ROLE_KEY` is live in Vercel.
   It removes the old policies that let the public database key read and edit bookings directly.
+
+## Logo watermark
+
+Every photo uploaded through `/admin/photos` gets the Sparkly Space logo stamped
+into its bottom-right corner when the server compresses it (`lib/image-compress.ts`).
+The logo is part of the saved image, so it stays on the photo if someone downloads
+it or shares it elsewhere. Before/after pairs are both stamped.
+
+- **Rebranding:** replace `assets/watermark.png` (transparent PNG of the logo) and
+  redeploy. New uploads use the new logo. Photos already uploaded keep the logo
+  they were saved with, and the photos bundled in `public/images/jobs/` are not stamped.
+- **Size/position:** `WATERMARK_WIDTH_RATIO`, `WATERMARK_OPACITY` and
+  `WATERMARK_MARGIN_RATIO` at the top of `lib/image-compress.ts`.
