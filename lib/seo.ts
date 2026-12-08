@@ -208,7 +208,8 @@ export function locationBusinessJsonLd(town: {
 export function locationMetadata(location: LocationArea): Metadata {
   const title = `Cleaning Services in ${location.name} | Sparkly Space`;
   return {
-    title,
+    // Absolute so the site name is not added a second time.
+    title: { absolute: title },
     description: location.metaDescription,
     alternates: { canonical: `/${location.slug}` },
     openGraph: {

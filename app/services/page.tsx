@@ -7,8 +7,8 @@ import { Check, ArrowRight, Shield } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Our Services | Sparkly Space Cleaning",
-  description: "Explore our cleaning services: Residential, Deep Clean, End of Tenancy, Airbnb & Holiday Let, Commercial and Custom cleaning across Bournemouth, Poole, and Christchurch.",
+  title: { absolute: "Cleaning Services in Bournemouth & Poole | Sparkly Space" },
+  description: "Home, deep, end of tenancy, Airbnb, office and specialist cleaning across Bournemouth, Poole and Christchurch. Request a free quote.",
   alternates: { canonical: "/services" },
 };
 

@@ -6,8 +6,8 @@ import { processPhotos } from "@/lib/images";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Request a Personalised Cleaning Quote | Sparkly Space",
-  description: "Every property and cleaning requirement is different. Request a personalised quote for residential, deep clean, tenancy, or custom cleaning in Bournemouth, Poole & Christchurch.",
+  title: { absolute: "Request a Cleaning Quote | Sparkly Space" },
+  description: "Request a personalised quote for home, deep, end of tenancy or custom cleaning in Bournemouth, Poole and Christchurch. Free, no obligation.",
   alternates: { canonical: "/book" },
 };
 

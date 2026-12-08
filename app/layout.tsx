@@ -24,7 +24,9 @@ export const metadata: Metadata = {
     template: "%s | Sparkly Space Cleaning Services",
     default: "Sparkly Space | We Clean, So You Can Focus on What Matters.",
   },
-  description: shareDescription,
+  // Kept under ~155 characters so search results do not cut it off.
+  description:
+    "Professional cleaning in Bournemouth, Poole and Christchurch: home, deep clean, end of tenancy, Airbnb and office cleaning. Request a free quote.",
   metadataBase: new URL("https://sparklyspace.co.uk"),
   alternates: {
     canonical: "/",
