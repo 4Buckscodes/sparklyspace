@@ -27,64 +27,33 @@ export interface CompressedImage {
 }
 
 /**
- * Brand watermark. To rebrand, replace assets/watermark.png (a transparent
- * PNG of the logo); every new upload picks it up. Photos already uploaded keep
- * the mark they were saved with.
+ * Brand watermark, per the brand guide: the icon (S + house) as a small badge in
+ * the bottom corner of before/after photos. assets/watermark.png is the finished
+ * badge (icon on a navy tile, so it stays readable on any photo; no shadows or
+ * outlines). To rebrand again, replace that one file. Photos already uploaded
+ * keep the badge they were saved with.
  */
 const WATERMARK_FILE = path.join(process.cwd(), "assets", "watermark.png");
-const WATERMARK_WIDTH_RATIO = 0.17; // of photo width
-const WATERMARK_MIN_PX = 72;
-const WATERMARK_OPACITY = 0.9;
-const WATERMARK_MARGIN_RATIO = 0.03;
+const WATERMARK_WIDTH_RATIO = 0.11; // of photo width
+const WATERMARK_MIN_PX = 64;
+const WATERMARK_MARGIN_RATIO = 0.025;
 
 let logoCache: Promise<Buffer | null> | null = null;
 
 function loadLogo(): Promise<Buffer | null> {
-  logoCache ??= readFile(WATERMARK_FILE)
-    // Trim the empty transparent border so the mark sits tight in the corner.
-    .then((buf) => sharp(buf).trim().png().toBuffer())
-    .catch((err) => {
-      console.error("watermark: could not load assets/watermark.png", err);
-      return null;
-    });
+  logoCache ??= readFile(WATERMARK_FILE).catch((err) => {
+    console.error("watermark: could not load assets/watermark.png", err);
+    return null;
+  });
   return logoCache;
 }
 
-/** Logo (with a soft shadow so it reads on light and dark photos) for a given photo width. */
 async function buildWatermark(photoWidth: number): Promise<{ input: Buffer; width: number; height: number } | null> {
   const logo = await loadLogo();
   if (!logo) return null;
   const targetWidth = Math.max(WATERMARK_MIN_PX, Math.round(photoWidth * WATERMARK_WIDTH_RATIO));
-  const pad = Math.max(4, Math.round(targetWidth * 0.08));
-
-  const mark = await sharp(logo)
-    .resize({ width: targetWidth })
-    .ensureAlpha()
-    .linear([1, 1, 1, WATERMARK_OPACITY], [0, 0, 0, 0])
-    .png()
-    .toBuffer();
-  const meta = await sharp(mark).metadata();
-  const w = meta.width ?? targetWidth;
-  const h = meta.height ?? targetWidth;
-
-  const shadow = await sharp(mark)
-    .modulate({ brightness: 0 })
-    .extend({ top: pad, bottom: pad, left: pad, right: pad, background: { r: 0, g: 0, b: 0, alpha: 0 } })
-    .blur(Math.max(1, pad / 2))
-    .linear([1, 1, 1, 0.55], [0, 0, 0, 0])
-    .png()
-    .toBuffer();
-
-  const input = await sharp({
-    create: { width: w + pad * 2, height: h + pad * 2, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } },
-  })
-    .composite([
-      { input: shadow, left: 0, top: Math.round(pad * 0.4) },
-      { input: mark, left: pad, top: pad },
-    ])
-    .png()
-    .toBuffer();
-  return { input, width: w + pad * 2, height: h + pad * 2 };
+  const { data, info } = await sharp(logo).resize({ width: targetWidth }).png().toBuffer({ resolveWithObject: true });
+  return { input: data, width: info.width, height: info.height };
 }
 
 export async function compressToWebp(input: Buffer, opts: { watermark?: boolean } = {}): Promise<CompressedImage> {

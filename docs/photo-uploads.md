@@ -49,8 +49,8 @@ into its bottom-right corner when the server compresses it (`lib/image-compress.
 The logo is part of the saved image, so it stays on the photo if someone downloads
 it or shares it elsewhere. Before/after pairs are both stamped.
 
-- **Rebranding:** replace `assets/watermark.png` (transparent PNG of the logo) and
+- **Rebranding:** replace `assets/watermark.png` (the finished badge: icon on a navy tile) and
   redeploy. New uploads use the new logo. Photos already uploaded keep the logo
   they were saved with, and the photos bundled in `public/images/jobs/` are not stamped.
-- **Size/position:** `WATERMARK_WIDTH_RATIO`, `WATERMARK_OPACITY` and
+- **Size/position:** `WATERMARK_WIDTH_RATIO` and
   `WATERMARK_MARGIN_RATIO` at the top of `lib/image-compress.ts`.
