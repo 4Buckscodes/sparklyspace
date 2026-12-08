@@ -88,7 +88,7 @@ export default function Footer() {
         {/* Brand + socials */}
         <div className="mt-10 border-t border-white/[0.06] pt-7 flex flex-col sm:flex-row items-center justify-between gap-6">
           <Link href="/" aria-label="Sparkly Space home" className="inline-block">
-            <Logo iconOnly={false} className="h-8 w-auto" lightText={true} />
+            <Logo className="h-12 w-auto" lightText />
           </Link>
           <div className="flex items-center gap-3">
             <a

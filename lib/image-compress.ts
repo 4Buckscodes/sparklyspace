@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import sharp from "sharp";
 
 /**
@@ -24,11 +26,57 @@ export interface CompressedImage {
   quality: number;
 }
 
-export async function compressToWebp(input: Buffer): Promise<CompressedImage> {
+/**
+ * Brand watermark, per the brand guide: the icon (S + house) as a small badge in
+ * the bottom corner of before/after photos. assets/watermark.png is the finished
+ * badge (icon on a navy tile, so it stays readable on any photo; no shadows or
+ * outlines). To rebrand again, replace that one file. Photos already uploaded
+ * keep the badge they were saved with.
+ */
+const WATERMARK_FILE = path.join(process.cwd(), "assets", "watermark.png");
+const WATERMARK_WIDTH_RATIO = 0.11; // of photo width
+const WATERMARK_MIN_PX = 64;
+const WATERMARK_MARGIN_RATIO = 0.025;
+
+let logoCache: Promise<Buffer | null> | null = null;
+
+function loadLogo(): Promise<Buffer | null> {
+  logoCache ??= readFile(WATERMARK_FILE).catch((err) => {
+    console.error("watermark: could not load assets/watermark.png", err);
+    return null;
+  });
+  return logoCache;
+}
+
+async function buildWatermark(photoWidth: number): Promise<{ input: Buffer; width: number; height: number } | null> {
+  const logo = await loadLogo();
+  if (!logo) return null;
+  const targetWidth = Math.max(WATERMARK_MIN_PX, Math.round(photoWidth * WATERMARK_WIDTH_RATIO));
+  const { data, info } = await sharp(logo).resize({ width: targetWidth }).png().toBuffer({ resolveWithObject: true });
+  return { input: data, width: info.width, height: info.height };
+}
+
+export async function compressToWebp(input: Buffer, opts: { watermark?: boolean } = {}): Promise<CompressedImage> {
+  const withMark = opts.watermark !== false;
   // rotate() applies the EXIF orientation, then the tag is dropped on re-encode.
-  const base = sharp(input, { failOn: "error" })
+  const resized = await sharp(input, { failOn: "error" })
     .rotate()
-    .resize({ width: MAX_EDGE, height: MAX_EDGE, fit: "inside", withoutEnlargement: true });
+    .resize({ width: MAX_EDGE, height: MAX_EDGE, fit: "inside", withoutEnlargement: true })
+    .toBuffer({ resolveWithObject: true });
+
+  let pipeline = sharp(resized.data);
+  const mark = withMark ? await buildWatermark(resized.info.width) : null;
+  if (mark) {
+    const margin = Math.round(resized.info.width * WATERMARK_MARGIN_RATIO);
+    pipeline = pipeline.composite([
+      {
+        input: mark.input,
+        left: Math.max(0, resized.info.width - mark.width - margin),
+        top: Math.max(0, resized.info.height - mark.height - margin),
+      },
+    ]);
+  }
+  const base = sharp(await pipeline.png().toBuffer());
 
   let best: CompressedImage | null = null;
   for (const quality of QUALITY_STEPS) {
