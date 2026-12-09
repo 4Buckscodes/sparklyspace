@@ -1,6 +1,7 @@
 import { BookingFormData } from "./booking-schema";
 import { services } from "@/data/services";
 import { calculatePricing } from "./pricing";
+import { getGuidePrice, describeGuidePrice } from "./guide-price";
 
 export function generateBookingRef(): string {
   const dateStr = new Date().toISOString().slice(2, 10).replace(/-/g, ""); // e.g. 260710
@@ -65,7 +66,7 @@ export function compileBookingSummary(data: BookingFormData, reference: string):
   const selectedExtrasNames = data.extras
     .map((extraId) => {
       const extra = service?.extras.find((e) => e.id === extraId);
-      return extra ? `  - ${extra.name}` : null;
+      return extra ? `  - ${extra.name}${extra.priceLabel ? ` (${extra.priceLabel})` : ""}` : null;
     })
     .filter(Boolean)
     .join("\n");
@@ -77,7 +78,10 @@ export function compileBookingSummary(data: BookingFormData, reference: string):
   // Pricing output
   let pricingText = "";
   if (pricing.isQuoteOnly) {
-    pricingText = `PRICING:\n  - Quote Status: Commercial / Custom Property\n  - Final Price: Subject to business quote`;
+    const guide = describeGuidePrice(getGuidePrice(data.serviceId, data.propertyType, data.bedrooms));
+    pricingText = guide
+      ? `PRICING:\n  - Guide Price: ${guide}\n  - Final Price: Confirmed in your quote`
+      : `PRICING:\n  - Quote Status: Commercial / Custom Property\n  - Final Price: Subject to business quote`;
   } else {
     const discountText = pricing.discountRate > 0 
       ? `\n  - Discount Applied: -£${pricing.discountAmount} (${pricing.discountRate * 100}%)` 
