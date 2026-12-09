@@ -6,6 +6,7 @@ import { services } from "@/data/services";
 import { guides } from "@/data/guides";
 import { locations } from "@/data/locations";
 import { serviceSeo } from "@/data/service-seo";
+import { priceGuides } from "@/data/price-guide";
 import { servicePhotos } from "@/lib/images";
 import { Check, Calendar, ArrowLeft, Shield, AlertCircle, ShoppingCart } from "lucide-react";
 import type { Metadata } from "next";
@@ -62,6 +63,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
   const photo = servicePhotos[service.id];
   const seo = serviceSeo[service.slug];
+  const priceGuide = priceGuides[service.slug];
 
   const jsonLd = [
     serviceJsonLd(service),
@@ -131,9 +133,36 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           <div className="bg-slate-50 rounded-2xl p-6 mb-8 border border-slate-100">
             <h2 className="text-base font-bold text-slate-800 mb-3 flex items-center gap-2">
               <AlertCircle className="h-4 w-4 text-sky-500" />
-              <span>Personalised Quoting Process</span>
+              <span>{priceGuide ? "Guide Prices & Quoting" : "Personalised Quoting Process"}</span>
             </h2>
             <div className="space-y-4 text-sm text-slate-600 leading-relaxed">
+              {priceGuide && (
+                <div className="space-y-4">
+                  {priceGuide.tables.map((table) => (
+                    <div key={table.heading}>
+                      <h3 className="text-sm font-bold text-slate-800 mb-2">{table.heading}</h3>
+                      <dl className="divide-y divide-slate-200/70 rounded-xl border border-slate-200/70 bg-white">
+                        {table.rows.map((row) => (
+                          <div key={row.label} className="flex items-center justify-between gap-4 px-4 py-2.5">
+                            <dt className="text-slate-600">{row.label}</dt>
+                            <dd className="font-extrabold text-sky-700 whitespace-nowrap">{row.price}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </div>
+                  ))}
+                  {priceGuide.notes && (
+                    <ul className="list-disc pl-5 text-xs text-slate-500 space-y-1">
+                      {priceGuide.notes.map((note) => (
+                        <li key={note}>{note}</li>
+                      ))}
+                    </ul>
+                  )}
+                  <p>
+                    These are guide prices. We confirm your final quote once we know the size and condition of the property, access arrangements and any extras.
+                  </p>
+                </div>
+              )}
               <p>
                 Every property and cleaning requirement is different. We prepare quotations based on the type of cleaning required, the size and condition of the property, the level of work involved, access arrangements and any additional services requested.
               </p>
@@ -186,7 +215,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                       <p className="text-xs text-slate-400 mt-1">{extra.description}</p>
                     </div>
                     <span className="bg-sky-50 text-sky-600 font-extrabold text-xs px-2.5 py-1 rounded-full border border-sky-100 whitespace-nowrap">
-                      {extra.price > 0 ? `+£${extra.price}` : "On request"}
+                      {extra.priceLabel ?? (extra.price > 0 ? `+£${extra.price}` : "On request")}
                     </span>
                   </div>
                 ))}
