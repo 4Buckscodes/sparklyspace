@@ -249,6 +249,11 @@ export const guides: Guide[] = [
     ],
     serviceSlug: "deep-cleaning",
     serviceLabel: "Deep Cleaning",
+    relatedSlugs: [
+      "what-is-regular-cleaning",
+      "how-often-to-deep-clean-a-house",
+      "what-affects-the-price-of-a-home-clean",
+    ],
   },
   {
     slug: "airbnb-turnover-cleaning-checklist",
@@ -506,6 +511,7 @@ export const guides: Guide[] = [
     serviceSlug: "end-of-tenancy-cleaning",
     serviceLabel: "End of Tenancy Cleaning",
     relatedSlugs: [
+      "what-is-a-pre-checkout-inspection",
       "end-of-tenancy-cleaning-checklist",
       "end-of-tenancy-carpet-cleaning",
       "get-your-tenancy-deposit-back",
@@ -1019,6 +1025,206 @@ export const guides: Guide[] = [
       "what-affects-the-price-of-office-cleaning",
       "how-often-should-an-office-be-cleaned",
       "deep-cleaning-vs-regular-cleaning",
+    ],
+  },
+  {
+    slug: "what-is-regular-cleaning",
+    title: "What Is Regular Cleaning? What a Regular Home Clean Includes",
+    shortTitle: "What Is Regular Cleaning?",
+    metaDescription:
+      "What is regular cleaning? See what a regular home clean includes, what is extra, how often to book it, and how to get ready for the first visit.",
+    excerpt:
+      "What a regular home clean is, what it includes room by room, what counts as an extra, and how often to book it.",
+    readMinutes: 4,
+    updated: "2026-12-11",
+    intro:
+      "Regular cleaning is the routine clean that keeps a home tidy and hygienic between bigger jobs, usually booked weekly, fortnightly or monthly. This guide explains what it covers, what it does not, and how to get the most from it.",
+    sections: [
+      {
+        heading: "What regular cleaning means",
+        paragraphs: [
+          "A regular clean, also called a standard or domestic clean, is a repeat visit that works through the same checklist each time. It is different from a deep clean, which is a one-off, top-to-bottom reset. Our guide to deep cleaning versus regular cleaning compares the two.",
+        ],
+      },
+      {
+        heading: "What a regular clean includes, room by room",
+        bullets: [
+          "Kitchen: worktops, sinks and kitchen surfaces cleaned and polished",
+          "Bathrooms: toilets, basins, showers and baths cleaned and disinfected",
+          "Floors: carpets vacuumed and hard floors cleaned throughout",
+          "Living areas and bedrooms: furniture, fixtures and reachable skirting boards dusted",
+          "Tidying: bins emptied with fresh liners, and clutter organised",
+          "Beds made with fresh linen, if it is laid out for the team",
+        ],
+      },
+      {
+        heading: "What is not included",
+        paragraphs: [
+          "A regular clean does not usually cover the jobs that need extra time. Heavy limescale, built-up grease and detailed cleaning of skirting boards and door frames belong to a deep clean. These extras can be added to a regular visit:",
+        ],
+        bullets: [
+          "Inside the oven",
+          "Inside the fridge",
+          "Interior windows",
+          "A carpet deep clean for a room",
+          "A balcony or patio sweep",
+        ],
+      },
+      {
+        heading: "How often to book",
+        bullets: [
+          "Weekly: busy households, homes with pets or young children, or anyone who wants the home always ready",
+          "Fortnightly: a common balance between cost and keeping on top of things",
+          "Monthly: lighter use, or to keep a home in order between deeper cleans",
+        ],
+        paragraphs: [
+          "Regular visits tend to be quicker than a first clean, because the home is being kept in order. Many customers book a deep clean first and then move to regular visits to keep it that way.",
+        ],
+      },
+      {
+        heading: "How to get ready for a visit",
+        bullets: [
+          "Tidy surfaces and clear floors where you can, so the time goes on cleaning",
+          "Tell us your priorities, such as rooms or tasks you want most attention on",
+          "Share access and parking details",
+          "Let us know about pets",
+          "Lay out fresh linen if you would like the beds made",
+        ],
+      },
+      {
+        heading: "What a regular clean costs",
+        paragraphs: [
+          "The price depends on the size of the home and how often you book. Our guide prices are on the residential cleaning page, and our guide to what affects the price of a home clean explains what moves the final quote.",
+        ],
+      },
+      {
+        heading: "Regular cleaning with Sparkly Space",
+        paragraphs: [
+          "We offer regular weekly, fortnightly and monthly cleaning across Bournemouth, Poole and Christchurch. Tell us your routine and any priorities when you request a quote, which is free.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is regular cleaning?",
+        a: "Regular cleaning is a repeat, routine clean, booked weekly, fortnightly or monthly, that works through the same checklist each time to keep a home tidy and hygienic.",
+      },
+      {
+        q: "What is the difference between regular cleaning and deep cleaning?",
+        a: "A regular clean keeps a home tidy week to week. A deep clean covers more, including limescale, skirting boards, door frames, switches, blinds, vents and the edges of every room. Our deep cleaning versus regular cleaning guide explains the difference.",
+      },
+      {
+        q: "Does a regular clean include the oven and fridge?",
+        a: "Not as standard. Inside the oven, inside the fridge, interior windows and a carpet deep clean for a room can be added to a visit.",
+      },
+      {
+        q: "How often should I book regular cleaning?",
+        a: "Most customers choose weekly or fortnightly, and some choose monthly. Tell us your routine when you request a quote and we will agree a schedule that suits you.",
+      },
+      {
+        q: "Do I need to be at home for a regular clean?",
+        a: "No. Many customers are out while the clean takes place. Agree access, such as a key safe or key exchange, when you request a quote.",
+      },
+    ],
+    serviceSlug: "residential-cleaning",
+    serviceLabel: "Residential Cleaning",
+    relatedSlugs: [
+      "deep-cleaning-vs-regular-cleaning",
+      "how-often-to-deep-clean-a-house",
+      "what-affects-the-price-of-a-home-clean",
+    ],
+  },
+  {
+    slug: "what-is-a-pre-checkout-inspection",
+    title: "What Is a Pre-Checkout Inspection? A Guide for Tenants",
+    shortTitle: "What Is a Pre-Checkout Inspection?",
+    metaDescription:
+      "What is a pre-checkout inspection? What it is, whether you have to allow one, what agents look at, and how to use it to protect your deposit.",
+    excerpt:
+      "What a pre-checkout inspection is, whether you have to allow one, and how to use it to fix problems before the final check-out.",
+    readMinutes: 4,
+    updated: "2026-12-11",
+    intro:
+      "A pre-checkout inspection is an early look at the property before your tenancy ends, so problems can be fixed before the final check-out. This guide explains what it is, whether you have to agree to one, and how to make the most of it. It is general information for tenancies in England, not legal advice.",
+    sections: [
+      {
+        heading: "What a pre-checkout inspection is",
+        paragraphs: [
+          "It is a visit, usually a few weeks before the tenancy ends and often in the last month, where an agent, landlord or inventory clerk looks at the condition of the property. It is separate from the final check-out. Its purpose is to flag problems early, such as cleaning, marks or damage, so you have time to put them right before the inspection that decides any deposit deductions.",
+          "It is not a legal requirement. Many agents do not offer one, and where they do it is usually an optional extra step.",
+        ],
+      },
+      {
+        heading: "Do you have to allow one?",
+        paragraphs: [
+          "Usually you are not obliged to attend or to agree to an extra visit unless your tenancy agreement says so. Landlords and agents generally need to give at least 24 hours’ written notice and arrange a reasonable time, and they cannot normally enter without your agreement except in an emergency. Rules for tenancies in England are changing, so check your agreement and the government’s current guidance.",
+          "It is often worth agreeing, because it gives you a list of issues while there is still time to deal with them.",
+        ],
+      },
+      {
+        heading: "What they usually look at",
+        paragraphs: [
+          "The visit covers the same ground as the final check-out, compared with your check-in inventory. Our guide to what letting agents check at a checkout inspection goes through it in detail. In short:",
+        ],
+        bullets: [
+          "Cleanliness, room by room, including the oven and bathrooms",
+          "Marks, damage and anything beyond ordinary wear",
+          "Carpets and flooring",
+          "Anything missing or moved since the inventory",
+          "Outside areas, if they came with the property",
+        ],
+      },
+      {
+        heading: "How to use it",
+        bullets: [
+          "Attend if you can, so you can see what is noted and ask questions",
+          "Ask for the issues in writing, or a copy of the report",
+          "Photograph or film the property, with dates",
+          "Check any point you disagree with against the check-in inventory, and raise it in writing",
+          "Plan the fixes and the clean before the final check-out",
+        ],
+      },
+      {
+        heading: "After the visit: booking the clean",
+        paragraphs: [
+          "If cleaning is on the list, book your end of tenancy clean for after your belongings are out and before the final check-out, so the property is clean on the day it is checked. Our end of tenancy checklist covers every room.",
+        ],
+      },
+      {
+        heading: "Getting the property ready with Sparkly Space",
+        paragraphs: [
+          "We clean to your agent’s checklist or check-out report across Bournemouth, Poole and Christchurch. Send the pre-checkout notes with your quote request and we will quote to them.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is a pre-checkout inspection?",
+        a: "A visit, usually a few weeks before the tenancy ends, where an agent or landlord looks at the condition of the property and flags problems early, so you can fix them before the final check-out.",
+      },
+      {
+        q: "Is a pre-checkout inspection compulsory?",
+        a: "It is not a legal requirement. Some agents offer it as an optional step. Check your tenancy agreement and ask the agent in writing whether you have to attend.",
+      },
+      {
+        q: "How much notice should I get?",
+        a: "Landlords and agents generally need to give at least 24 hours’ written notice and arrange a reasonable time. They cannot normally enter without your agreement except in an emergency. Rules in England are changing, so check your agreement and current government guidance.",
+      },
+      {
+        q: "Can I be charged for a pre-checkout inspection?",
+        a: "Shelter advises that tenants cannot be charged fees for inspections. If an agent asks for a payment, ask for the reason in writing and check current guidance.",
+      },
+      {
+        q: "When should I book the end of tenancy clean?",
+        a: "After your belongings are out and before the final check-out, so the property is clean on the day it is checked.",
+      },
+    ],
+    serviceSlug: "end-of-tenancy-cleaning",
+    serviceLabel: "End of Tenancy Cleaning",
+    relatedSlugs: [
+      "what-letting-agents-check-at-checkout",
+      "end-of-tenancy-cleaning-checklist",
+      "get-your-tenancy-deposit-back",
     ],
   },
 ];
