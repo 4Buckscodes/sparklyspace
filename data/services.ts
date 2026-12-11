@@ -3,6 +3,8 @@ export interface ServiceExtra {
   name: string;
   description: string;
   price: number;
+  /** Display price, e.g. "£30" or "From £25". Overrides the numeric price on the service page. */
+  priceLabel?: string;
   icon?: string;
 }
 
@@ -42,10 +44,10 @@ export const services: ServiceItem[] = [
       "Making beds with fresh linens (if laid out for the team)"
     ],
     extras: [
-      { id: "oven", name: "Inside Oven", description: "Deep cleaning of grease, burnt food, and racks", price: 0 },
-      { id: "fridge", name: "Inside Fridge", description: "Detailed cleaning and disinfection of shelves and drawers", price: 0 },
-      { id: "windows", name: "Interior Windows", description: "Wiping glass, frames, and sills from the inside", price: 0 },
-      { id: "carpet", name: "Carpet Deep Clean", description: "Professional hot water extraction for a single room", price: 0 },
+      { id: "oven", name: "Inside Oven", description: "Deep cleaning of grease, burnt food, and racks", price: 0, priceLabel: "£30" },
+      { id: "fridge", name: "Inside Fridge", description: "Detailed cleaning and disinfection of shelves and drawers", price: 0, priceLabel: "£15" },
+      { id: "windows", name: "Interior Windows", description: "Wiping glass, frames, and sills from the inside", price: 0, priceLabel: "From £25" },
+      { id: "carpet", name: "Carpet Deep Clean", description: "Professional hot water extraction for a single room", price: 0, priceLabel: "From £25" },
       { id: "balcony", name: "Balcony / Patio Sweep", description: "Sweeping debris and wiping handrails", price: 0 }
     ]
   },
@@ -69,10 +71,10 @@ export const services: ServiceItem[] = [
       "Deep edge vacuuming along crevices and underneath reachable furniture"
     ],
     extras: [
-      { id: "oven", name: "Inside Oven", description: "Deep cleaning of grease, burnt food, and racks", price: 0 },
-      { id: "fridge", name: "Inside Fridge", description: "Detailed cleaning and disinfection of shelves and drawers", price: 0 },
-      { id: "windows", name: "Interior Windows", description: "Wiping glass, frames, and sills from the inside", price: 0 },
-      { id: "carpet", name: "Carpet Deep Clean", description: "Professional hot water extraction for a single room", price: 0 },
+      { id: "oven", name: "Inside Oven", description: "Deep cleaning of grease, burnt food, and racks", price: 0, priceLabel: "£30" },
+      { id: "fridge", name: "Inside Fridge", description: "Detailed cleaning and disinfection of shelves and drawers", price: 0, priceLabel: "£15" },
+      { id: "windows", name: "Interior Windows", description: "Wiping glass, frames, and sills from the inside", price: 0, priceLabel: "From £25" },
+      { id: "carpet", name: "Carpet Deep Clean", description: "Professional hot water extraction for a single room", price: 0, priceLabel: "From £25" },
       { id: "balcony", name: "Balcony / Patio Sweep", description: "Sweeping debris and wiping handrails", price: 0 }
     ]
   },
@@ -96,8 +98,8 @@ export const services: ServiceItem[] = [
       "Wall spot cleaning to remove minor scuff marks and smudges"
     ],
     extras: [
-      { id: "oven", name: "Inside Oven", description: "Deep cleaning of grease, burnt food, and racks", price: 0 },
-      { id: "carpet", name: "Carpet Deep Clean", description: "Professional hot water extraction for a single room", price: 0 },
+      { id: "oven", name: "Inside Oven", description: "Deep cleaning of grease, burnt food, and racks", price: 0, priceLabel: "£30" },
+      { id: "carpet", name: "Carpet Deep Clean", description: "Professional hot water extraction for a single room", price: 0, priceLabel: "From £25" },
       { id: "balcony", name: "Balcony / Patio Sweep", description: "Sweeping debris and wiping handrails", price: 0 }
     ]
   },
@@ -125,9 +127,9 @@ export const services: ServiceItem[] = [
     extras: [
       { id: "key-exchange", name: "Key Exchange Coordination", description: "Retrieving or dropping off keys from a secure lockbox or local point", price: 0 },
       { id: "laundry", name: "Linen & Towel Laundry Service", description: "Offsite washing, drying, and ironing of sheets and towels", price: 0 },
-      { id: "oven", name: "Inside Oven", description: "Deep cleaning of grease, burnt food, and racks", price: 0 },
-      { id: "fridge", name: "Inside Fridge", description: "Detailed cleaning and disinfection of shelves and drawers", price: 0 },
-      { id: "windows", name: "Interior Windows", description: "Wiping glass, frames, and sills from the inside", price: 0 },
+      { id: "oven", name: "Inside Oven", description: "Deep cleaning of grease, burnt food, and racks", price: 0, priceLabel: "£30" },
+      { id: "fridge", name: "Inside Fridge", description: "Detailed cleaning and disinfection of shelves and drawers", price: 0, priceLabel: "£15" },
+      { id: "windows", name: "Interior Windows", description: "Wiping glass, frames, and sills from the inside", price: 0, priceLabel: "From £25" },
       { id: "balcony", name: "Balcony / Patio Sweep", description: "Sweeping debris and wiping handrails", price: 0 }
     ]
   },

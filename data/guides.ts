@@ -520,9 +520,9 @@ export const guides: Guide[] = [
     excerpt:
       "What changes the price of a clean, why a quote beats a fixed price, and how to compare quotes fairly.",
     readMinutes: 4,
-    updated: "2026-11-28",
+    updated: "2026-12-09",
     intro:
-      "Cleaning prices vary because no two homes are the same. This guide explains what changes the price and how to compare quotes fairly. It does not list prices: at Sparkly Space every job is quoted individually, so the figure fits your home.",
+      "Cleaning prices vary because no two homes are the same. This guide explains what changes the price and how to compare quotes fairly. It also gives our guide prices. At Sparkly Space the final price for every job is confirmed in a quote, so the figure fits your home.",
     sections: [
       {
         heading: "What changes the price",
@@ -533,6 +533,19 @@ export const guides: Guide[] = [
           "Extras: inside the oven, inside the fridge, interior windows, a carpet deep clean and a balcony or patio sweep are added to the visit",
           "Access: how the team gets in, and whether there is parking nearby",
           "Your priorities: specific tasks you want done, and pets in the home, so the team can plan for them",
+        ],
+      },
+      {
+        heading: "Our guide prices",
+        bullets: [
+          "Standard clean (weekly, fortnightly or monthly): from £60 for a 1-bedroom flat to from £120 for a 4-bedroom house",
+          "Deep clean or one-off clean: from £90 for a 1-bedroom flat to from £190 for a 4-bedroom house",
+          "End of tenancy clean: from £100 for a studio to from £230 for a 4-bedroom house",
+          "After builders clean: from £140 for a 1-bedroom flat to from £220 for a 3-bedroom house",
+          "Extras: inside oven £30, fridge or freezer £15, carpet or upholstery from £25, interior windows from £25",
+        ],
+        paragraphs: [
+          "Prices include labour and basic cleaning products. Parking charges may apply if there is no free parking nearby. Each service page shows the full table.",
         ],
       },
       {
@@ -575,12 +588,12 @@ export const guides: Guide[] = [
     ],
     faqs: [
       {
-        q: "Why don’t you list fixed prices?",
-        a: "Every property and cleaning requirement is different. We quote based on the type of cleaning, the size and condition of the property, the level of work involved, access arrangements and any extras, so the price is accurate and there are no surprises.",
+        q: "Why are your prices \"from\" prices?",
+        a: "Every property and cleaning requirement is different. Our guide prices show where pricing starts, and we confirm the final quote based on the type of cleaning, the size and condition of the property, the level of work involved, access arrangements and any extras, so the price is accurate and there are no surprises.",
       },
       {
         q: "Is a deep clean more expensive than a regular clean?",
-        a: "A deep clean covers more and takes longer, so it is usually priced higher than a single regular visit. We quote each home individually.",
+        a: "A deep clean covers more and takes longer, so it is priced higher than a single regular visit. For example, our guide price for a 3-bedroom house is from £105 for a standard clean and from £160 for a deep clean. We confirm the final quote for each home.",
       },
       {
         q: "Are extras like the oven charged separately?",
@@ -811,9 +824,9 @@ export const guides: Guide[] = [
     excerpt:
       "Size, frequency, washrooms, flooring and timing: the factors behind an office cleaning quote, and how to get an accurate one.",
     readMinutes: 4,
-    updated: "2026-12-07",
+    updated: "2026-12-09",
     intro:
-      "There is no single price for office cleaning, because no two workplaces are the same. A small studio visited weekly and a busy open-plan office cleaned every evening need very different amounts of time. These are the factors that decide the price, so you know what to tell a cleaning company to get an accurate quote.",
+      "There is no single price for office cleaning, because no two workplaces are the same. A small studio visited weekly and a busy open-plan office cleaned every evening need very different amounts of time. Our guide rates are from £17 an hour for a daily clean, from £20 an hour for weekly visits and from £100 for a one-off deep clean. These are the factors that move the final price, so you know what to tell a cleaning company to get an accurate quote.",
     sections: [
       {
         heading: "Size and layout of the premises",
@@ -861,7 +874,7 @@ export const guides: Guide[] = [
     faqs: [
       {
         q: "How much does office cleaning cost?",
-        a: "It depends on the size of the premises, how often you need visits, the number of washrooms and kitchens and the hours. We quote each site individually and quotes are free.",
+        a: "Our guide rates are from £17 an hour for a daily clean, from £20 an hour for weekly visits and from £100 for a one-off deep clean. The final price depends on the size of the premises, how often you need visits, the number of washrooms and kitchens and the hours. Quotes are free.",
       },
       {
         q: "Can you give a quote without visiting?",
@@ -885,7 +898,7 @@ export const guides: Guide[] = [
     excerpt:
       "Daily, several times a week or weekly: how to choose a cleaning schedule that fits your team size and footfall.",
     readMinutes: 4,
-    updated: "2026-12-07",
+    updated: "2026-12-09",
     intro:
       "The right cleaning frequency for an office depends on how many people use it, how much visitors come through and what the space is used for. There is no legal formula for most offices, but there are sensible rules of thumb that keep a workplace clean without overspending.",
     sections: [
@@ -949,7 +962,7 @@ export const guides: Guide[] = [
     excerpt:
       "What a proper commercial office clean should cover, area by area, so you know what to expect from your cleaner.",
     readMinutes: 4,
-    updated: "2026-12-07",
+    updated: "2026-12-09",
     intro:
       "A written checklist keeps an office clean consistent from one visit to the next and makes it easy to check the work. Use this as a starting point and add anything specific to your premises.",
     sections: [

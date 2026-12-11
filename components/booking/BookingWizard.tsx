@@ -12,6 +12,7 @@ import {
 import { services } from "@/data/services";
 import { BookingSchema, BookingFormData, defaultBookingValues } from "@/lib/booking-schema";
 import { calculatePricing } from "@/lib/pricing";
+import { getGuidePrice, getStartingLabel } from "@/lib/guide-price";
 import { validatePostcode } from "@/lib/postcode";
 import { generateBookingRef, generateWhatsAppUrl, compileBookingSummary, generateEmailUrl } from "@/lib/whatsapp";
 import { analytics, FunnelStep } from "@/lib/analytics";
@@ -119,6 +120,7 @@ export default function BookingWizard() {
     watchedFrequency,
     watchedExtras
   );
+  const guidePrice = getGuidePrice(watchedServiceId, watchedAll.propertyType, watchedBedrooms);
 
   // 5. Navigate Steps
   const nextStep = async () => {
@@ -374,11 +376,18 @@ export default function BookingWizard() {
                     </div>
 
                     <div className="mt-4 sm:mt-0 sm:text-right flex-shrink-0 flex items-center justify-between sm:justify-start sm:flex-col sm:items-end">
-                      <span className="text-slate-400 text-xs font-semibold sm:hidden">Est. Price:</span>
+                      <span className="text-slate-400 text-xs font-semibold sm:hidden">Guide price:</span>
                       {service.isQuoteOnly ? (
-                        <span className="bg-amber-50 text-amber-800 text-[11px] font-bold px-2.5 py-1 rounded-full border border-amber-100">
-                          Quote Required
-                        </span>
+                        getStartingLabel(service.id) ? (
+                          <div className="text-right">
+                            <span className="text-[10px] text-slate-400 block">Guide price from</span>
+                            <span className="text-xl font-extrabold text-sky-600">{getStartingLabel(service.id)}</span>
+                          </div>
+                        ) : (
+                          <span className="bg-amber-50 text-amber-800 text-[11px] font-bold px-2.5 py-1 rounded-full border border-amber-100">
+                            Quote Required
+                          </span>
+                        )
                       ) : (
                         <div className="text-right">
                           <span className="text-[10px] text-slate-400 block">From</span>
@@ -518,6 +527,27 @@ export default function BookingWizard() {
                       Specify your property metrics below. Listing the exact number of bedrooms and bathrooms helps us allocate the correct timings and team of specialists to your clean.
                     </p>
                   </div>
+                  {guidePrice.kind !== "quote" && (
+                    <div className="mt-3 pt-3 border-t border-sky-100 text-sky-900">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-sky-600">Guide price</p>
+                      {guidePrice.kind === "fixed" ? (
+                        <p className="mt-1 font-semibold">
+                          <span className="text-lg font-extrabold">From £{guidePrice.amount}</span> for a {guidePrice.basis.toLowerCase()}
+                        </p>
+                      ) : (
+                        <ul className="mt-1 space-y-0.5 font-semibold">
+                          {guidePrice.rates.map((r) => (
+                            <li key={r.label}>
+                              {r.label}: <span className="font-extrabold">{r.price}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      <p className="mt-1 text-[10px] text-sky-700/80">
+                        Guide prices include labour and basic products. We confirm your final quote.
+                      </p>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
@@ -666,6 +696,9 @@ export default function BookingWizard() {
                           <div className="flex-1">
                             <div className="flex justify-between items-center">
                               <span className="text-sm font-bold text-slate-800">{extra.name}</span>
+                              {extra.priceLabel && (
+                                <span className="text-xs font-extrabold text-sky-700 whitespace-nowrap">{extra.priceLabel}</span>
+                              )}
                             </div>
                             {extra.description && (
                               <p className="text-[10px] text-slate-400 mt-1">{extra.description}</p>
@@ -1007,8 +1040,18 @@ export default function BookingWizard() {
               
               <div className="space-y-2">
                 <p className="text-xl font-extrabold">Personalised Quote Requested</p>
+                {guidePrice.kind === "fixed" && (
+                  <p className="text-sm font-bold text-sky-100">
+                    Guide price: from £{guidePrice.amount} for a {guidePrice.basis.toLowerCase()}
+                  </p>
+                )}
+                {guidePrice.kind === "hourly" && (
+                  <p className="text-sm font-bold text-sky-100">
+                    Guide rates: {guidePrice.rates.map((r) => `${r.label} ${r.price}`).join(", ")}
+                  </p>
+                )}
                 <p className="text-xs text-sky-200/80 leading-relaxed font-light">
-                  Every property is unique in size, layout, condition, and requirements. We prepare custom quotations based on your specific requirements rather than rigid online pricing packages.
+                  Every property is unique in size, layout, condition, and requirements. Guide prices show where pricing starts, and we confirm your final quote based on your specific requirements.
                 </p>
                 <p className="text-xs text-sky-300/80 leading-relaxed font-light mt-2 pt-2 border-t border-sky-800/40">
                   Our team will evaluate your details, preferred schedule, and photographs to prepare a custom quote, and confirm it with you via WhatsApp or email.

@@ -17,7 +17,7 @@ export interface ServiceSeo {
 
 const QUOTE_FAQ: ServiceFaq = {
   q: "How much does it cost?",
-  a: "Every property is different, so we quote for each job based on size, condition, access and what you need done. We may ask for photos, a short video or a walkthrough first so the price is accurate. Quotes are free.",
+  a: "Where we list them, the prices on this page are guide \"from\" prices. Every property is different, so we confirm your final quote based on size, condition, access and what you need done. We may ask for photos, a short video or a walkthrough first so the price is accurate. Quotes are free.",
 };
 
 /** SEO copy per service, keyed by service slug. */
@@ -144,7 +144,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
       },
       {
         q: "How much does commercial cleaning cost in Bournemouth?",
-        a: "It depends on the size of the premises, how often we visit, the number of washrooms and kitchens, the type of flooring and the hours you need. We quote each site individually after a short walkthrough or a conversation, and quotes are free. Our guide on what affects the price of office cleaning explains the factors.",
+        a: "Our guide prices are from £17 an hour for a daily clean, from £20 an hour for weekly visits and from £100 for a one-off deep clean. The final price depends on the size of the premises, how often we visit, the number of washrooms and kitchens, the type of flooring and the hours you need, so we confirm a free quote for each site. Our guide on what affects the price of office cleaning explains the factors.",
       },
       {
         q: "How often should an office be cleaned?",
