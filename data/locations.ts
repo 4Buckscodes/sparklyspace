@@ -56,23 +56,31 @@ export const locations: LocationArea[] = [
     faqs: [
       {
         q: "Do you clean in Boscombe, Southbourne and Pokesdown?",
-        a: "Yes. We cover all of Bournemouth, including Boscombe, Southbourne, Pokesdown and the town centre, across postcodes BH1 to BH11. Give us your address when you request a quote and we will confirm.",
+        a: "Yes. Our base is in Pokesdown, so Boscombe, Southbourne and the rest of BH1 to BH11 are on our doorstep. Give us your address when you request a quote and we will confirm.",
       },
       {
-        q: "Can you do end of tenancy cleaning in Bournemouth?",
-        a: "Yes. We clean to your landlord's or letting agent's checkout checklist across Bournemouth, including Winton, Charminster and Westbourne. Send the checklist with your quote request.",
+        q: "I'm renting in Winton or Charminster. Can you do my checkout clean?",
+        a: "Yes. Send us your landlord's or letting agent's checklist with your quote request and we clean to it, room by room, for rentals across Bournemouth.",
       },
       {
-        q: "Do you clean holiday lets and Airbnbs in Bournemouth?",
-        a: "Yes. Turnovers between guests, with linen, restocking and a damage check, are available across Bournemouth, including near the town centre and Boscombe.",
+        q: "Can you turn over a holiday let near the seafront between guests?",
+        a: "Yes. Between-guest turnovers include fresh linen, restocking and a damage check with photos, for holiday lets near the town centre, Boscombe and across Bournemouth.",
       },
       {
-        q: "Do you offer deep cleaning in Bournemouth?",
-        a: "Yes. Our deep clean covers limescale, skirting boards, door frames, switches and the edges of every room across Bournemouth. Inside the oven, inside the fridge and a carpet deep clean can be added.",
+        q: "Is a deep clean worth booking before regular visits start?",
+        a: "For many Bournemouth homes, yes. It deals with limescale, skirting boards, door frames and switches first, so regular cleans after that only need to maintain the result.",
       },
       {
-        q: "Can you clean offices or after builders in Bournemouth?",
-        a: "Yes. We clean offices, retail units and gyms in Bournemouth, outside working hours if you prefer, and offer post-builder cleaning quoted to the size and condition of the job.",
+        q: "Do you clean shops, gyms and offices in the town centre?",
+        a: "Yes. We clean offices, retail units and gyms in Bournemouth, in early mornings, evenings or weekends if that suits your opening hours. Builders cleans are quoted to the job.",
+      },
+      {
+        q: "How do I get a quote for a Bournemouth property?",
+        a: "Use the quote form with your postcode, the type of clean and the size of the property. Photos help for builders cleans and heavily soiled homes, and we reply with a price to confirm.",
+      },
+      {
+        q: "Do I need to be at home during the clean?",
+        a: "No. Many of our Bournemouth customers arrange key access or a safe place for keys, and you can tell us about any rooms to avoid when you book.",
       },
     ],
     localIntro:
@@ -81,37 +89,37 @@ export const locations: LocationArea[] = [
       {
         serviceSlug: "residential-cleaning",
         heading: "House cleaning in Bournemouth",
-        text: "Regular weekly or fortnightly cleans for homes in Winton, Charminster, Westbourne, Southbourne and Pokesdown and across BH1 to BH11. We work through a checklist covering kitchens, bathrooms, floors and dusting, so your home stays on top of itself and you get your evenings and weekends back.",
+        text: "Bournemouth homes range from terraces in Winton and Springbourne to larger houses in Westbourne and Southbourne. Weekly or fortnightly visits follow a set checklist for kitchens, bathrooms, floors and dusting, so the same standard turns up every time.",
         guideSlug: "what-affects-the-price-of-a-home-clean",
       },
       {
         serviceSlug: "deep-cleaning",
         heading: "Deep cleaning in Bournemouth",
-        text: "A thorough top-to-bottom clean for the jobs a routine visit misses: limescale, skirting boards, door frames, switches and the edges of every room. It is a good first booking for a Bournemouth home before you move to regular visits, and can include the oven, fridge and windows.",
+        text: "Deep cleaning services in Bournemouth start from a simple idea: do the jobs the weekly clean never reaches. Think limescale, skirting boards, door frames and switches, with the oven, fridge and windows available as add-ons.",
         guideSlug: "how-often-to-deep-clean-a-house",
       },
       {
         serviceSlug: "end-of-tenancy-cleaning",
         heading: "End of tenancy cleaning in Bournemouth",
-        text: "For tenants, landlords and letting agents moving out of rentals in Bournemouth, including Winton, Charminster and Westbourne. We clean to your landlord's or agent's checkout checklist, so send it with your quote request.",
+        text: "Student lets around Boscombe and Charminster, family rentals in Kinson, flats near the centre: whatever you are leaving, we work from your agent's checkout list. Send it over with your quote request and we clean to it.",
         guideSlug: "what-letting-agents-check-at-checkout",
       },
       {
         serviceSlug: "airbnb-cleaning",
         heading: "Holiday let and Airbnb cleaning in Bournemouth",
-        text: "Turnover cleans between guests for holiday lets near the town centre and Boscombe and across BH1 to BH11: fresh linen and towels, restocking, and a damage check with photos. Key exchange and linen laundry can be added.",
+        text: "Short stays near the seafront and town centre turn over fast. Our team resets the property between guests with fresh linen, restocking and a photographed damage check, and can handle key exchange and laundry.",
         guideSlug: "holiday-let-cleaning-diy-or-hire",
       },
       {
         serviceSlug: "commercial-cleaning",
         heading: "Office cleaning in Bournemouth",
-        text: "Scheduled cleaning for offices, retail units and gyms in Bournemouth, in early mornings, evenings or weekends so it does not disturb your business.",
+        text: "Offices, shops and gyms in Bournemouth are cleaned around your day, whether that means before you open, after you close or at weekends. A scheduled routine keeps shared areas, floors and washrooms consistent.",
         guideSlug: "office-cleaning-checklist",
       },
       {
         serviceSlug: "custom-cleaning",
         heading: "Builders clean and carpet cleaning in Bournemouth",
-        text: "Post-builder cleaning and carpet deep cleans for Bournemouth homes, quoted to the size and condition of the job. Photos help us prepare the right team.",
+        text: "After renovation dust or a tired carpet, we quote the job to its size and condition. Send photos of the room and we will plan the right team and equipment.",
         guideSlug: "end-of-tenancy-carpet-cleaning",
       },
     ],
@@ -144,23 +152,31 @@ export const locations: LocationArea[] = [
     faqs: [
       {
         q: "Do you clean in Sandbanks, Canford Cliffs and Parkstone?",
-        a: "Yes. We cover all of Poole, including Sandbanks, Canford Cliffs, Parkstone and Poole Old Town, across postcodes BH12 to BH18. Give us your address when you request a quote and we will confirm.",
+        a: "Yes. We cover Poole from Sandbanks and Canford Cliffs round to Parkstone, Broadstone and Hamworthy, across BH12 to BH18. Give us your address when you request a quote and we will confirm.",
       },
       {
-        q: "Can you do end of tenancy cleaning in Poole?",
-        a: "Yes. We clean to your landlord's or letting agent's checkout checklist across Poole, including Broadstone, Hamworthy and Canford Heath. Send the checklist with your quote request.",
+        q: "We are moving out of a rental in Broadstone. Can you do the final clean?",
+        a: "Yes. Share your landlord's or agent's checkout checklist when you ask for a quote and we clean to it, so the property is ready for inspection.",
       },
       {
-        q: "Do you clean holiday lets and Airbnbs in Poole?",
-        a: "Yes. Turnovers between guests, with linen, restocking and a damage check, are available across Poole, including near Sandbanks and Canford Cliffs.",
+        q: "Can you look after a holiday let near the harbour or the beach?",
+        a: "Yes. Poole holiday lets get a full turnover between guests: fresh linen, restocking and a damage check with photos. Key exchange and laundry can be added.",
       },
       {
-        q: "Do you offer deep cleaning in Poole?",
-        a: "Yes. Our deep clean covers limescale, skirting boards, door frames, switches and the edges of every room across Poole. Inside the oven, inside the fridge and a carpet deep clean can be added.",
+        q: "What does a deep clean in Poole include?",
+        a: "It covers the detail a routine visit skips, such as limescale, skirting boards, door frames and switches. Oven, fridge and carpet cleaning can be added to the same booking.",
       },
       {
-        q: "Can you clean offices or after builders in Poole?",
-        a: "Yes. We clean offices, retail units and gyms in Poole, outside working hours if you prefer, and offer post-builder cleaning quoted to the size and condition of the job.",
+        q: "Do you clean offices on the Poole trading estates and quay?",
+        a: "Yes. We clean offices, retail units and gyms in Poole, outside working hours if you prefer. After-builders cleans are quoted once we know the size of the job.",
+      },
+      {
+        q: "Where do I start if I want a price for my Poole home?",
+        a: "Fill in the quote form with your postcode and the kind of clean you need. We come back with a price, and photos help if the property needs more than a standard visit.",
+      },
+      {
+        q: "Is someone expected to be in when the cleaners arrive?",
+        a: "Not necessarily. You can arrange key access ahead of time and tell us which rooms need extra attention or should be left alone.",
       },
     ],
     localIntro:
@@ -169,37 +185,37 @@ export const locations: LocationArea[] = [
       {
         serviceSlug: "residential-cleaning",
         heading: "House cleaning in Poole",
-        text: "Regular weekly or fortnightly cleans for homes in Parkstone, Canford Cliffs, Broadstone, Branksome and Hamworthy and across BH12 to BH18. We work through a checklist covering kitchens, bathrooms, floors and dusting, so your home stays on top of itself and you get your evenings and weekends back.",
+        text: "From Parkstone and Canford Cliffs to Broadstone, Branksome and Hamworthy, we keep Poole homes on a regular cycle. Each visit works through kitchens, bathrooms, floors and dusting, weekly or fortnightly, at times that fit your week.",
         guideSlug: "what-affects-the-price-of-a-home-clean",
       },
       {
         serviceSlug: "deep-cleaning",
         heading: "Deep cleaning in Poole",
-        text: "A thorough top-to-bottom clean for the jobs a routine visit misses: limescale, skirting boards, door frames, switches and the edges of every room. It is a good first booking for a Poole home before you move to regular visits, and can include the oven, fridge and windows.",
+        text: "A deep clean suits Poole homes that need a fresh start, whether after a busy season or before moving into regular care. We tackle limescale, skirting boards, door frames and switches, and can add the oven, fridge and windows.",
         guideSlug: "how-often-to-deep-clean-a-house",
       },
       {
         serviceSlug: "end-of-tenancy-cleaning",
         heading: "End of tenancy cleaning in Poole",
-        text: "For tenants, landlords and letting agents moving out of rentals in Poole, including Broadstone, Hamworthy and Canford Heath. We clean to your landlord's or agent's checkout checklist, so send it with your quote request.",
+        text: "Moving out of a flat in Hamworthy or a house in Canford Heath? Tell us what your agent will inspect and we clean to that list, covering kitchens, bathrooms, floors and the details checked at checkout.",
         guideSlug: "what-letting-agents-check-at-checkout",
       },
       {
         serviceSlug: "airbnb-cleaning",
         heading: "Holiday let and Airbnb cleaning in Poole",
-        text: "Turnover cleans between guests for holiday lets near Sandbanks and Canford Cliffs and across BH12 to BH18: fresh linen and towels, restocking, and a damage check with photos. Key exchange and linen laundry can be added.",
+        text: "Coastal lets around Sandbanks, Canford Cliffs and Poole Old Town need a quick, reliable reset between stays. We change linen, restock essentials and photograph any damage so you know the state of the property.",
         guideSlug: "holiday-let-cleaning-diy-or-hire",
       },
       {
         serviceSlug: "commercial-cleaning",
         heading: "Office cleaning in Poole",
-        text: "Scheduled cleaning for offices, retail units and gyms in Poole, in early mornings, evenings or weekends so it does not disturb your business.",
+        text: "For Poole offices, retail units and gyms, we set a cleaning schedule that avoids your working hours. Early starts, evenings and weekends are all possible.",
         guideSlug: "office-cleaning-checklist",
       },
       {
         serviceSlug: "custom-cleaning",
         heading: "Builders clean and carpet cleaning in Poole",
-        text: "Post-builder cleaning and carpet deep cleans for Poole homes, quoted to the size and condition of the job. Photos help us prepare the right team.",
+        text: "Finished an extension or refit? We clear builders dust and deep clean carpets, with the price based on the size and condition of the space. A few photos help us prepare.",
         guideSlug: "end-of-tenancy-carpet-cleaning",
       },
     ],
@@ -230,23 +246,31 @@ export const locations: LocationArea[] = [
     faqs: [
       {
         q: "Do you clean in Highcliffe, Mudeford and Somerford?",
-        a: "Yes. We cover all of Christchurch, including Highcliffe, Mudeford, Somerford and the town centre, in postcode BH23. Give us your address when you request a quote and we will confirm.",
+        a: "Yes. We cover Christchurch from Highcliffe and Mudeford to Somerford, Burton and the town centre, all within BH23. Give us your address when you request a quote and we will confirm.",
       },
       {
-        q: "Can you do end of tenancy cleaning in Christchurch?",
-        a: "Yes. We clean to your landlord's or letting agent's checkout checklist across Christchurch, including Burton, Purewell and Stanpit. Send the checklist with your quote request.",
+        q: "Can you do a checkout clean for a rental in Purewell or Stanpit?",
+        a: "Yes. Tenants, landlords and letting agents can book a checkout clean. Send the inspection checklist with your quote request and we work through it.",
       },
       {
-        q: "Do you clean holiday lets and Airbnbs in Christchurch?",
-        a: "Yes. Turnovers between guests, with linen, restocking and a damage check, are available across Christchurch, including coastal rentals in Highcliffe and Mudeford.",
+        q: "Do you turn over coastal holiday lets near Mudeford and Highcliffe?",
+        a: "Yes. Between guests we replace linen, restock essentials and check for damage, with photos. Key exchange and laundry are optional extras.",
       },
       {
-        q: "Do you offer deep cleaning in Christchurch?",
-        a: "Yes. Our deep clean covers limescale, skirting boards, door frames, switches and the edges of every room across Christchurch. Inside the oven, inside the fridge and a carpet deep clean can be added.",
+        q: "When should a Christchurch home have a deep clean?",
+        a: "A deep clean makes sense before you start regular visits, after a long gap, or ahead of a big occasion. It covers limescale, skirting boards, door frames and switches.",
       },
       {
-        q: "Can you clean offices or after builders in Christchurch?",
-        a: "Yes. We clean offices, retail units and gyms in Christchurch, outside working hours if you prefer, and offer post-builder cleaning quoted to the size and condition of the job.",
+        q: "Can you clean small businesses in Christchurch town centre?",
+        a: "Yes. Offices, shops and gyms in Christchurch are cleaned outside trading hours if you prefer. Post-builder cleans are priced to the size of the job.",
+      },
+      {
+        q: "How quickly can I find out the price?",
+        a: "Send the quote form with your postcode, the clean you need and a rough property size. We reply with a price, and photos help for builders cleans.",
+      },
+      {
+        q: "Can I leave a key rather than staying in?",
+        a: "Yes. Plenty of customers arrange key access in advance, and you can let us know about any areas to skip or focus on.",
       },
     ],
     localIntro:
@@ -255,37 +279,37 @@ export const locations: LocationArea[] = [
       {
         serviceSlug: "residential-cleaning",
         heading: "House cleaning in Christchurch",
-        text: "Regular weekly or fortnightly cleans for homes in Highcliffe, Mudeford, Somerford and Burton and across BH23. We work through a checklist covering kitchens, bathrooms, floors and dusting, so your home stays on top of itself and you get your evenings and weekends back.",
+        text: "Whether it is a bungalow in Somerford, a family home in Burton or a house near the harbour at Mudeford, our regular visits keep Christchurch homes tidy. We follow a checklist for kitchens, bathrooms, floors and dusting.",
         guideSlug: "what-affects-the-price-of-a-home-clean",
       },
       {
         serviceSlug: "deep-cleaning",
         heading: "Deep cleaning in Christchurch",
-        text: "A thorough top-to-bottom clean for the jobs a routine visit misses: limescale, skirting boards, door frames, switches and the edges of every room. It is a good first booking for a Christchurch home before you move to regular visits, and can include the oven, fridge and windows.",
+        text: "Salt air and sandy feet from the coast leave their mark. A deep clean in Christchurch reaches limescale, skirting boards, door frames and switches that regular tidying misses, with the oven, fridge and windows available too.",
         guideSlug: "how-often-to-deep-clean-a-house",
       },
       {
         serviceSlug: "end-of-tenancy-cleaning",
         heading: "End of tenancy cleaning in Christchurch",
-        text: "For tenants, landlords and letting agents moving out of rentals in Christchurch, including Purewell, Stanpit and Burton. We clean to your landlord's or agent's checkout checklist, so send it with your quote request.",
+        text: "Tenants, landlords and letting agents in Christchurch can book a checkout clean for rentals in Purewell, Stanpit, Burton and beyond. We follow your inspection checklist, so send it over when you request a quote.",
         guideSlug: "what-letting-agents-check-at-checkout",
       },
       {
         serviceSlug: "airbnb-cleaning",
         heading: "Holiday let and Airbnb cleaning in Christchurch",
-        text: "Turnover cleans between guests for holiday lets in Highcliffe and Mudeford and across BH23: fresh linen and towels, restocking, and a damage check with photos. Key exchange and linen laundry can be added.",
+        text: "Visitors come for the harbour and the coast at Highcliffe and Mudeford, and each stay needs a proper reset. We handle linen, restocking and a photographed damage check, with key exchange and laundry on request.",
         guideSlug: "holiday-let-cleaning-diy-or-hire",
       },
       {
         serviceSlug: "commercial-cleaning",
         heading: "Office cleaning in Christchurch",
-        text: "Scheduled cleaning for offices, retail units and gyms in Christchurch, in early mornings, evenings or weekends so it does not disturb your business.",
+        text: "Small offices, shops and gyms in Christchurch are cleaned to a set routine, early, late or at weekends, so trading and working hours stay undisturbed.",
         guideSlug: "office-cleaning-checklist",
       },
       {
         serviceSlug: "custom-cleaning",
         heading: "Builders clean and carpet cleaning in Christchurch",
-        text: "Post-builder cleaning and carpet deep cleans for Christchurch homes, quoted to the size and condition of the job. Photos help us prepare the right team.",
+        text: "Renovation leftovers or tired carpets in a Christchurch home are quoted according to the size and condition of the job. Sending photos helps us bring the right team.",
         guideSlug: "end-of-tenancy-carpet-cleaning",
       },
     ],

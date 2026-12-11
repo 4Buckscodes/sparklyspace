@@ -1,19 +1,11 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { MapPin, Phone, Calendar, ShieldCheck, Leaf, Heart, CheckCircle2, Check } from "lucide-react";
+import { MapPin, Phone, Calendar, ShieldCheck } from "lucide-react";
 import type { LocationArea } from "@/data/locations";
 import { services } from "@/data/services";
-import { coreValues, faqs, type CoreValue } from "@/data/home-content";
 import { jobPhotos } from "@/lib/images";
 import { getGuide } from "@/data/guides";
-
-const valueIcons: Record<CoreValue["iconName"], React.ComponentType<{ className?: string }>> = {
-  ShieldCheck,
-  Leaf,
-  Heart,
-  CheckCircle2,
-};
 
 export default function LocationLanding({ location }: { location: LocationArea }) {
   const { name, intro, postcodes, neighbourhoods } = location;
@@ -165,29 +157,6 @@ export default function LocationLanding({ location }: { location: LocationArea }
           </div>
         </div>
       </section>
-      {/* Why choose us */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Why {name} Chooses Sparkly Space
-          </h2>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {coreValues.map((value) => {
-            const Icon = valueIcons[value.iconName];
-            return (
-              <div key={value.title} className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
-                <div className="h-11 w-11 rounded-xl bg-sky-600 flex items-center justify-center shadow-sm mb-4">
-                  <Icon className="h-5 w-5 text-white" />
-                </div>
-                <h3 className="text-base font-bold text-slate-900">{value.title}</h3>
-                <p className="text-sm text-slate-500 leading-relaxed mt-2">{value.description}</p>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
       {/* Local FAQ */}
       <section className="bg-white border-t border-slate-100 py-12 sm:py-16">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -195,7 +164,7 @@ export default function LocationLanding({ location }: { location: LocationArea }
             {name} Cleaning — Frequently Asked
           </h2>
           <div className="space-y-3">
-            {[...location.faqs, ...faqs].map((faq) => (
+            {location.faqs.map((faq) => (
               <details
                 key={faq.q}
                 className="group rounded-2xl border border-slate-200 bg-slate-50 px-5 py-4 [&_summary]:cursor-pointer"
