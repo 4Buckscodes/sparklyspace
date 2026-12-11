@@ -1,11 +1,12 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { MapPin, Phone, Calendar, ShieldCheck, Leaf, Heart, CheckCircle2, Check, ArrowRight } from "lucide-react";
+import { MapPin, Phone, Calendar, ShieldCheck, Leaf, Heart, CheckCircle2, Check } from "lucide-react";
 import type { LocationArea } from "@/data/locations";
 import { services } from "@/data/services";
 import { coreValues, faqs, type CoreValue } from "@/data/home-content";
 import { jobPhotos } from "@/lib/images";
+import { getGuide } from "@/data/guides";
 
 const valueIcons: Record<CoreValue["iconName"], React.ComponentType<{ className?: string }>> = {
   ShieldCheck,
@@ -55,44 +56,44 @@ export default function LocationLanding({ location }: { location: LocationArea }
           </p>
         </div>
       </section>
-      {/* Services */}
+      {/* Town-specific service copy, so each town page reads as its own page */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <div className="text-center max-w-2xl mx-auto mb-10">
+        <div className="text-center max-w-3xl mx-auto mb-8">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Our Cleaning Services in {name}
+            Cleaners in {name}: Homes, Rentals and Offices
           </h2>
-          <p className="mt-3 text-sm text-slate-500">
-            Every property is different — choose a service and request a personalised quote.
-          </p>
+          <p className="mt-3 text-sm text-slate-500 leading-relaxed">{location.localIntro}</p>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {services.map((service) => (
-            <div
-              key={service.id}
-              className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all flex flex-col"
-            >
-              <h3 className="text-base font-bold text-slate-900">{service.name}</h3>
-              <p className="text-xs uppercase tracking-wider text-amber-600 font-semibold mt-1">
-                {service.tagline}
-              </p>
-              <p className="text-sm text-slate-500 leading-relaxed mt-3 flex-1">{service.description}</p>
-              <div className="mt-5 flex items-center gap-3">
-                <Link
-                  href={`/services/${service.slug}`}
-                  className="flex-1 text-center border border-slate-200 hover:border-sky-200 hover:bg-sky-50 text-slate-800 font-semibold py-2.5 px-4 rounded-xl text-xs transition-all min-h-[40px] inline-flex items-center justify-center gap-1"
-                >
-                  <span>Details</span>
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </Link>
-                <Link
-                  href={`/book?service=${service.id}`}
-                  className="flex-1 text-center bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition-all min-h-[40px] inline-flex items-center justify-center"
-                >
-                  Get a Quote
-                </Link>
-              </div>
-            </div>
-          ))}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {location.localServices.map((item) => {
+            const guide = item.guideSlug ? getGuide(item.guideSlug) : undefined;
+            const service = services.find((sv) => sv.slug === item.serviceSlug);
+            return (
+              <article key={item.serviceSlug} className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
+                <h3 className="text-base font-bold text-slate-900">{item.heading}</h3>
+                <p className="mt-2 text-sm text-slate-600 leading-relaxed">{item.text}</p>
+                <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                  <Link href={`/services/${item.serviceSlug}`} className="font-semibold text-sky-700 hover:underline">
+                    About this service
+                  </Link>
+                  {guide && (
+                    <Link href={`/guides/${guide.slug}`} className="font-semibold text-sky-700 hover:underline">
+                      Guide: {guide.shortTitle}
+                    </Link>
+                  )}
+                </p>
+                {service && (
+                  <Link
+                    href={`/book?service=${service.id}`}
+                    aria-label={`Get a quote: ${item.heading}`}
+                    className="mt-4 inline-flex min-h-[40px] items-center justify-center rounded-xl bg-sky-600 px-5 py-2.5 text-xs font-bold text-white transition-all hover:bg-sky-700"
+                  >
+                    Get a Quote
+                  </Link>
+                )}
+              </article>
+            );
+          })}
         </div>
       </section>
       {/* Local proof — the room-level standard, so location pages don't feel templated */}
