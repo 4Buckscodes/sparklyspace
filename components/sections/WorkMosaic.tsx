@@ -151,7 +151,6 @@ export default function WorkMosaic({ photos, total }: { photos: JobPhoto[]; tota
     photos,
     (p: JobPhoto[]) => deal(p),
   );
-  const everInView = useInView(trackRef, { once: true });
 
   useEffect(() => {
     const onVis = () => setTabVisible(!document.hidden);
@@ -289,14 +288,6 @@ export default function WorkMosaic({ photos, total }: { photos: JobPhoto[]; tota
         </Link>
         <div className="shrink-0 w-px sm:w-2" aria-hidden="true" />
 
-        {/* Warm the cache for photos waiting in the queue so swaps never pop in */}
-        {everInView && (
-          <div className="absolute h-0 w-0 overflow-hidden opacity-0" aria-hidden="true">
-            {deck.queue.map((p) => (
-              <Image key={p.src} src={p.src} alt="" width={p.width} height={p.height} sizes="(min-width: 640px) 390px, 72vw" loading="eager" />
-            ))}
-          </div>
-        )}
       </div>
 
       {/* Edge fades */}
