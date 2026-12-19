@@ -7,13 +7,13 @@ export default function Campaign() {
       <div className="bg-amber-50 border border-amber-100 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm sunny-glow">
         <div className="space-y-2 text-center md:text-left">
           <span className="inline-flex px-3 py-1 bg-orange-100 text-orange-700 font-bold text-xs rounded-full uppercase tracking-wider">
-            Summer Special Offer
+            Ongoing Weekly Client Offer
           </span>
           <h2 className="text-xl sm:text-2xl font-black text-slate-900">
-            Save 10% on Weekly Cleaning Services
+            Save 10% on Every Weekly Home Clean
           </h2>
           <p className="text-slate-500 text-sm">
-            Book a weekly domestic clean today and receive a recurring 10% discount on every visit!
+            For recurring weekly domestic cleaning bookings, the 10% discount applies to each weekly home-clean visit. Ask us to confirm the offer when we prepare your quote.
           </p>
         </div>
         <Link

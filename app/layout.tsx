@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -9,10 +9,12 @@ import CookieBanner from "@/components/CookieBanner";
 import ScrollProgress from "@/components/motion/ScrollProgress";
 import { localBusinessJsonLd } from "@/lib/seo";
 
-const inter = Inter({
+const inter = localFont({
+  src: "./fonts/inter-latin-variable.woff2",
   variable: "--font-inter",
-  subsets: ["latin"],
+  weight: "100 900",
   display: "swap",
+  preload: true,
 });
 
 const shareTitle = "Sparkly Space | We Clean, So You Can Focus on What Matters.";
