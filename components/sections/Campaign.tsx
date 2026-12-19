@@ -7,7 +7,7 @@ export default function Campaign() {
       <div className="bg-amber-50 border border-amber-100 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm sunny-glow">
         <div className="space-y-2 text-center md:text-left">
           <span className="inline-flex px-3 py-1 bg-orange-100 text-orange-700 font-bold text-xs rounded-full uppercase tracking-wider">
-            Summer Special Offer
+            Ongoing Weekly Client Offer
           </span>
           <h2 className="text-xl sm:text-2xl font-black text-slate-900">
             Save 10% on Weekly Cleaning Services

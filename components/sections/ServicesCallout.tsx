@@ -1,95 +1,31 @@
 import React from "react";
-import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import Link from "next/link";
-import { SprayBottle, ScrubBrush, Mop } from "@/components/icons/CleaningIcons";
-import { AirbnbIcon } from "@/components/icons/AirbnbIcon";
+import { Check } from "lucide-react";
 
-const serviceCards = [
-  {
-    tag: "Popular",
-    tagClass: "bg-sky-100 text-sky-800",
-    tile: "bg-sky-500",
-    Icon: SprayBottle,
-    title: "Residential Clean",
-    desc: "Our core housekeeping. Perfect for maintaining kitchens, baths, floors, and general dusting on a weekly or bi-weekly cycle.",
-    href: "/book?service=residential",
-  },
-  {
-    tag: "Deep Clean",
-    tagClass: "bg-lime-100 text-lime-800",
-    tile: "bg-lime-500",
-    Icon: ScrubBrush,
-    title: "Deep Cleaning",
-    desc: "A comprehensive reset. Focusing on limescale buildup, skirting boards, high dusting, door frames, and hard-to-reach places.",
-    href: "/book?service=deep-clean",
-  },
-  {
-    tag: "Inventory checkout",
-    tagClass: "bg-amber-100 text-amber-800",
-    tile: "bg-amber-500",
-    Icon: Mop,
-    title: "End of Tenancy",
-    desc: "Checkout cleaning to your landlord's or agent's checklist. Includes inside fridge, internal windows, and cabinets.",
-    href: "/book?service=end-of-tenancy",
-  },
-  {
-    tag: "Guest Ready",
-    tagClass: "bg-orange-100 text-orange-800",
-    tile: "bg-orange-500",
-    Icon: AirbnbIcon,
-    title: "Airbnb & Holiday Let",
-    desc: "Tailored turnarounds for short-term rentals. Includes guest-ready presentation, essential restocking, damage checks, and optional professional laundry.",
-    href: "/book?service=airbnb",
-  },
+const services = [
+  { tag: "Most Popular", title: "Regular Home Cleaning", slug: "residential", desc: "A consistent, high-standard clean for your weekly or fortnightly routine.", items: ["Kitchen surfaces and sinks sanitised", "Floors vacuumed and sanitised", "Bathrooms disinfected", "Furniture and reachable skirting dusted"] },
+  { tag: "Best for First Booking", title: "Deep Cleaning", slug: "deep-clean", desc: "A top-to-bottom reset before regular maintenance or after a busy season.", items: ["Everything in a regular clean", "Skirting, frames and switches wiped", "Limescale removed", "Blinds and fixtures dusted"] },
+  { tag: "Inventory Checkout Ready", title: "End of Tenancy", slug: "end-of-tenancy", desc: "A thorough checkout clean aligned to your landlord or agent checklist.", items: ["Appliances and internal windows", "Cupboards and drawers inside and out", "Fixtures and fittings cleaned", "Edges and deposit-critical areas"] },
+  { tag: "Guest Ready", title: "Airbnb & Holiday Lets", slug: "airbnb", desc: "Reliable turnarounds between stays for Dorset hosts and property managers.", items: ["High-touch points sanitised", "Fresh linens and beds dressed", "Restocking and damage checks", "Same-day slots where available"] },
+  { tag: "Workplace Ready", title: "Offices & Commercial", slug: "commercial", desc: "Flexible cleaning for offices, retail spaces and gyms around your hours.", items: ["Desks and shared touchpoints", "Kitchens and washrooms disinfected", "Floors and entrances finished", "Early or evening schedules"] },
+  { tag: "Built to Your Brief", title: "Custom Cleaning", slug: "custom", desc: "Post-builders, carpets, interior windows or a scope shaped around your list.", items: ["Checklist tailored to your brief", "One-off or short-notice options", "Eco or standard products", "Priority rooms and access discussed"] },
 ];
 
 export default function ServicesCallout() {
-  return (
-    <section className="bg-white border-y border-slate-100 py-10 sm:py-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Reveal className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12">
-          <div>
-            <h2 className="text-3xl font-extrabold text-slate-950 tracking-tight">Our Cleaning Services</h2>
-            <p className="text-slate-500 text-sm mt-2">Comprehensive scopes, custom add-ons, and a personalised quote for every property.</p>
-          </div>
-          <Link
-            href="/services"
-            className="text-sky-600 hover:text-sky-700 font-bold text-sm inline-flex items-center gap-1 hover:underline min-h-[44px]"
-          >
-            <span>Explore all services</span>
-            <span className="text-xs">&rarr;</span>
-          </Link>
-        </Reveal>
-
-        <RevealGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {serviceCards.map((s) => {
-            const Icon = s.Icon;
-            return (
-              <RevealItem
-                key={s.title}
-                className="bg-slate-50 rounded-3xl p-6 border border-slate-100 flex flex-col justify-between hover:shadow-lg hover:-translate-y-1 transition-[box-shadow,translate] duration-300"
-              >
-                <div>
-                  <div className={`h-14 w-14 rounded-2xl ${s.tile} flex items-center justify-center shadow-lg mb-4`}>
-                    <Icon className="h-7 w-7 text-white" />
-                  </div>
-                  <span className={`${s.tagClass} font-bold text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full`}>
-                    {s.tag}
-                  </span>
-                  <h3 className="text-lg font-bold text-slate-950 mt-3">{s.title}</h3>
-                  <p className="text-slate-500 text-xs leading-relaxed mt-3">{s.desc}</p>
-                </div>
-                <Link
-                  href={s.href}
-                  className="mt-6 w-full text-center bg-white hover:bg-sky-50 text-slate-800 font-bold py-2.5 px-4 rounded-xl border border-slate-200 hover:border-sky-200 text-xs block transition-all min-h-[40px]"
-                >
-                  Request a Quote
-                </Link>
-              </RevealItem>
-            );
-          })}
-        </RevealGroup>
+  return <section id="services" className="bg-white border-y border-slate-100 py-12 sm:py-16">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <header className="max-w-2xl mb-8 sm:mb-10"><p className="text-sm font-bold uppercase tracking-wider text-sky-700">Services</p><h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 mt-2">Pick the clean that fits your property</h2><p className="text-slate-600 mt-3">Every property is different, so every clean gets a personal quote. Tell us what matters and we’ll put it on your checklist.</p></header>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {services.map((s) => <article key={s.slug} className="rounded-2xl border border-slate-200 bg-[#fffdf6] p-5 sm:p-6 flex flex-col shadow-sm">
+          <span className="self-start rounded-full bg-sky-100 px-3 py-1 text-xs font-bold text-sky-900">{s.tag}</span><h3 className="text-xl font-extrabold text-slate-950 mt-4">{s.title}</h3><p className="text-sm leading-relaxed text-slate-700 mt-2">{s.desc}</p>
+          <ul className="space-y-2 mt-4">{s.items.map(item => <li key={item} className="flex gap-2 text-sm text-slate-700"><Check className="w-4 h-4 mt-0.5 text-emerald-700 shrink-0" aria-hidden="true"/>{item}</li>)}</ul>
+          <Link href={`/book?service=${s.slug}#quote`} className="mt-5 inline-flex justify-center items-center min-h-11 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700">Request a Quote</Link>
+        </article>)}
       </div>
-    </section>
-  );
+      <aside className="mt-8 rounded-2xl bg-sky-950 text-white p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div><h3 className="text-xl font-extrabold">Not sure which clean you need?</h3><p className="text-sky-100 text-sm mt-1">Tell us your property size and what matters most. We’ll recommend a scope, with no obligation.</p></div>
+        <div className="flex flex-col sm:flex-row gap-2"><a className="rounded-lg bg-white text-sky-950 px-4 py-3 text-center font-bold" href="tel:+447552427880">Call 07552 427880</a><a className="rounded-lg bg-emerald-600 px-4 py-3 text-center font-bold" href="https://wa.me/447552427880">WhatsApp</a><Link className="rounded-lg border border-white/50 px-4 py-3 text-center font-bold" href="/book#quote">Send the Quote Form</Link></div>
+      </aside>
+    </div>
+  </section>;
 }

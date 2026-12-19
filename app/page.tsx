@@ -2,15 +2,16 @@ import React from "react";
 import Hero from "@/components/sections/Hero";
 import TrustBar from "@/components/sections/TrustBar";
 import Campaign from "@/components/sections/Campaign";
-import ValueGrid from "@/components/sections/ValueGrid";
 import ServicesCallout from "@/components/sections/ServicesCallout";
 import WorkGallery from "@/components/sections/WorkGallery";
 import BeforeAfterProof from "@/components/sections/BeforeAfterProof";
 import Testimonials from "@/components/sections/Testimonials";
 import FAQ from "@/components/sections/FAQ";
 import FinalCTA from "@/components/sections/FinalCTA";
+import HowItWorks from "@/components/sections/HowItWorks";
+import Areas from "@/components/sections/Areas";
 
-import { coreValues, testimonials, faqs } from "@/data/home-content";
+import { testimonials, faqs } from "@/data/home-content";
 import { composeGallery } from "@/lib/images";
 import { getApprovedPhotos } from "@/lib/job-photos";
 
@@ -49,10 +50,9 @@ export default async function Home() {
       <Campaign />
 
       {/* 4. Why Choose Us (Value propositions Grid) */}
-      <ValueGrid items={coreValues} />
-
-      {/* 5. Core consumer module lists */}
+      {/* 4. Six clear service choices */}
       <ServicesCallout />
+      <HowItWorks />
 
       {/* 6. Proof of work — real job photography, room by room */}
       <WorkGallery
@@ -65,6 +65,7 @@ export default async function Home() {
 
       {/* 8. Client feedback slide details */}
       <Testimonials items={testimonials} />
+      <Areas />
 
       {/* 9. General helper queries accordion list */}
       <FAQ items={faqs} />
