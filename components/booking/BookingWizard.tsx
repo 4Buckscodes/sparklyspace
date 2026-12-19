@@ -22,8 +22,14 @@ const LOCAL_STORAGE_KEY = "sparkly_space_booking_draft";
 
 export default function BookingWizard() {
   const searchParams = useSearchParams();
-  const initialServiceId = searchParams.get("service") || undefined;
-  const initialFrequency = searchParams.get("frequency") || undefined;
+  const requestedServiceId = searchParams.get("service") || undefined;
+  const initialServiceId = requestedServiceId && services.some((service) => service.id === requestedServiceId)
+    ? requestedServiceId
+    : undefined;
+  const requestedFrequency = searchParams.get("frequency") || undefined;
+  const initialFrequency = requestedFrequency && ["one-off", "weekly", "bi-weekly", "monthly"].includes(requestedFrequency)
+    ? requestedFrequency
+    : undefined;
   const [step, setStep] = useState<number>(1);
   const [postcodeError, setPostcodeError] = useState<string | null>(null);
   const [postcodeArea, setPostcodeArea] = useState<string | null>(null);
@@ -94,7 +100,7 @@ export default function BookingWizard() {
       } else {
         // Apply URL params if no saved draft
         if (initialServiceId) setValue("serviceId", initialServiceId);
-        if (initialFrequency) setValue("frequency", initialFrequency as any);
+        if (initialFrequency) setValue("frequency", initialFrequency as BookingFormData["frequency"]);
       }
     } catch (e) {
       console.error("Error loading booking draft", e);

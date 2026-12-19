@@ -31,6 +31,7 @@ export default function BookPage() {
       </div>
 
       {/* Main Wizard */}
+      <div id="quote" className="scroll-mt-24">
       <Suspense fallback={
         <div className="max-w-3xl mx-auto py-20 text-center">
           <div className="animate-pulse flex flex-col items-center gap-4">
@@ -42,6 +43,7 @@ export default function BookPage() {
       }>
         <BookingWizard />
       </Suspense>
+      </div>
 
       {/* Reassurance: what protects the customer, and what happens next */}
       <div className="max-w-3xl mx-auto border-t border-slate-200/70 pt-8 mb-10">
